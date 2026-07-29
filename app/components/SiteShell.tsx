@@ -1,4 +1,4 @@
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
@@ -7,12 +7,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <header className="site-header">
         <div className="shell header-inner">
           <Link className="brand" href="/" aria-label="Testified Help home">
-            <Image
-              src="/brand/testified-mark.png"
-              width={27}
-              height={27}
-              alt=""
-            />
+            <img src="/brand/testified-mark.png" width="27" height="27" alt="" />
             <span className="brand__name">TESTIFIED</span>
             <span className="brand__divider" />
             <span className="brand__help">Help Center</span>
@@ -45,10 +40,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <div className="shell footer-grid">
           <div className="footer-brand">
             <Link className="brand brand--footer" href="/">
-              <Image
+              <img
                 src="/brand/testified-mark.png"
-                width={27}
-                height={27}
+                width="27"
+                height="27"
                 alt=""
               />
               <span className="brand__name">TESTIFIED</span>
