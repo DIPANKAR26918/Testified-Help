@@ -72,21 +72,24 @@ export function HelpSearch() {
   return (
     <div className="help-search">
       <label htmlFor="help-search-input" className="sr-only">
-        Search the Testified help center
+        Search the Testified Help Center
       </label>
       <div className="help-search__field">
         <span className="help-search__icon" aria-hidden>
-          ⌕
+          <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4 4" />
+          </svg>
         </span>
         <input
           id="help-search-input"
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search booking, prescription, payment..."
+          placeholder="Search booking, prescription, payment, report..."
           autoComplete="off"
         />
-        <span className="help-search__hint">HELP</span>
+        <span className="help-search__hint">Search</span>
       </div>
       {normalized.length >= 2 && (
         <div className="help-search__results" aria-live="polite">

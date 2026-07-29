@@ -34,9 +34,9 @@ test("server-renders the finished Testified help home", async () => {
 
   const html = await response.text();
   assert.match(html, /<title>Testified Help Center<\/title>/i);
-  assert.match(html, /Answers for every step/);
+  assert.match(html, /How can we help\?/);
   assert.match(html, /What do you need help with\?/);
-  assert.match(html, /Upload once\. Approve every detail\./);
+  assert.match(html, /A clear path from request to report/);
   assert.match(html, /href="\/refunds"/);
   assert.match(
     html,

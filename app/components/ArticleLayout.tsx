@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HelpSearch } from "./HelpSearch";
 import { SiteShell } from "./SiteShell";
 
 type TocItem = {
@@ -27,20 +28,23 @@ export function ArticleLayout({
         <section className="article-hero">
           <div className="shell">
             <nav className="breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Help center</Link>
+              <Link href="/">Help Center</Link>
               <span>/</span>
               <span>{eyebrow}</span>
             </nav>
             <span className="kicker">{eyebrow}</span>
             <h1>{title}</h1>
             <p>{description}</p>
+            <div className="article-hero__search">
+              <HelpSearch />
+            </div>
             {note && <div className="article-hero__note">{note}</div>}
           </div>
         </section>
         <section className="article-section">
           <div className="shell article-grid">
             <aside className="article-toc">
-              <span>ON THIS PAGE</span>
+              <span>On this page</span>
               <nav>
                 {toc.map((item) => (
                   <a href={item.href} key={item.href}>

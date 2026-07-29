@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
@@ -6,24 +7,30 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <header className="site-header">
         <div className="shell header-inner">
           <Link className="brand" href="/" aria-label="Testified Help home">
-            <img src="/brand/testified-mark.png" alt="" />
+            <Image
+              src="/brand/testified-mark.png"
+              width={27}
+              height={27}
+              alt=""
+            />
             <span className="brand__name">TESTIFIED</span>
             <span className="brand__divider" />
-            <span className="brand__help">Help</span>
+            <span className="brand__help">Help Center</span>
           </Link>
           <nav className="desktop-nav" aria-label="Primary navigation">
+            <Link href="/">Help home</Link>
             <Link href="/how-it-works">How it works</Link>
             <Link href="/booking">Booking</Link>
             <Link href="/agents-labs">Agents & labs</Link>
-            <Link href="/faq">FAQs</Link>
           </nav>
           <Link className="header-action" href="/faq#support">
-            Get help
-            <span aria-hidden>↗</span>
+            Contact support
+            <span aria-hidden>→</span>
           </Link>
           <details className="mobile-nav">
             <summary aria-label="Open navigation">Menu</summary>
             <div className="mobile-nav__panel">
+              <Link href="/">Help home</Link>
               <Link href="/how-it-works">How it works</Link>
               <Link href="/booking">Booking</Link>
               <Link href="/agents-labs">Agents & labs</Link>
@@ -38,12 +45,17 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         <div className="shell footer-grid">
           <div className="footer-brand">
             <Link className="brand brand--footer" href="/">
-              <img src="/brand/testified-mark.png" alt="" />
+              <Image
+                src="/brand/testified-mark.png"
+                width={27}
+                height={27}
+                alt=""
+              />
               <span className="brand__name">TESTIFIED</span>
             </Link>
             <p>
-              Tests you need, care you trust. Clear guidance for every step of
-              your diagnostic journey.
+              Clear, practical guidance for every step of your diagnostic
+              booking.
             </p>
           </div>
           <div>
@@ -72,7 +84,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         </div>
         <div className="shell footer-bottom">
           <span>© 2026 Testified. All rights reserved.</span>
-          <span>Medical information here is general guidance, not a diagnosis.</span>
+          <span>
+            Medical information here is general guidance, not a diagnosis.
+          </span>
         </div>
       </footer>
     </div>

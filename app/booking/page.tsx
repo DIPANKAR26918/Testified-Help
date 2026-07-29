@@ -72,7 +72,6 @@ export default function BookingPage() {
           photo is shown to you first—it is not uploaded immediately.
         </p>
         <div className="media-callout">
-          <img src="/images/booking-calendar.png" alt="" />
           <div>
             <span>WHAT HAPPENS NEXT</span>
             <h3>You approve before anything is booked.</h3>
@@ -125,7 +124,6 @@ export default function BookingPage() {
               <li>Follow the agent assignment and on-the-way updates</li>
             </ul>
           </div>
-          <img src="/images/home-collection.png" alt="" />
         </div>
       </section>
 

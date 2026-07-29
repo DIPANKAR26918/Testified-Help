@@ -36,9 +36,9 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [
         {
           url: `${origin}/og.png`,
-          width: 1747,
-          height: 907,
-          alt: "Testified Help Center — Answers for every step of your test.",
+          width: 1740,
+          height: 904,
+          alt: "Testified Help Center — How can we help?",
         },
       ],
     },

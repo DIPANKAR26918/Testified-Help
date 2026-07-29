@@ -2,46 +2,76 @@ import Link from "next/link";
 import { HelpSearch } from "./components/HelpSearch";
 import { SiteShell } from "./components/SiteShell";
 
-const helpCards = [
+const helpTopics = [
   {
-    eyebrow: "START HERE",
     title: "How Testified works",
     description:
-      "Understand the full journey from choosing a test to receiving your report.",
+      "Understand the complete journey from test selection to your final report.",
     href: "/how-it-works",
-    number: "01",
+    label: "Getting started",
   },
   {
-    eyebrow: "BOOK A TEST",
-    title: "Tests, slots & payment",
+    title: "Book a medical test",
     description:
-      "Choose tests yourself or upload a prescription, then review and confirm.",
+      "Choose tests, upload a prescription, select a slot, and make payment.",
     href: "/booking",
-    number: "02",
+    label: "Booking",
   },
   {
-    eyebrow: "YOUR CARE TEAM",
-    title: "Agents & partner labs",
+    title: "Agents and partner labs",
     description:
-      "See how verified agents are assigned and how a suitable lab is confirmed.",
+      "Learn how verified agents are assigned and suitable labs are confirmed.",
     href: "/agents-labs",
-    number: "03",
+    label: "Service network",
   },
   {
-    eyebrow: "QUICK ANSWERS",
-    title: "FAQs & troubleshooting",
+    title: "Payments and refunds",
     description:
-      "Get answers about payments, statuses, appointments, reports, and privacy.",
+      "Review payment confirmation, cancellations, and refund eligibility.",
+    href: "/refunds",
+    label: "Payments",
+  },
+  {
+    title: "Privacy and medical data",
+    description:
+      "See how prescriptions, reports, and account information are handled.",
+    href: "/privacy",
+    label: "Privacy",
+  },
+  {
+    title: "Frequently asked questions",
+    description:
+      "Find quick answers about bookings, status updates, reports, and support.",
     href: "/faq",
-    number: "04",
+    label: "Quick answers",
   },
 ];
 
-const stages = [
-  ["Choose", "Select tests or upload a prescription"],
-  ["Review", "Confirm tests, price, address, and slot"],
-  ["Book", "Pay securely to confirm your booking"],
-  ["Track", "Follow collection, testing, and report updates"],
+const popularArticles = [
+  ["How do I upload a prescription?", "/booking#prescription"],
+  ["When is my booking confirmed?", "/booking#payment"],
+  ["Can I choose my collection agent?", "/agents-labs#agents"],
+  ["How is a partner lab selected?", "/agents-labs#partner-labs"],
+  ["Where can I track my booking?", "/booking#track"],
+  ["How do cancellations and refunds work?", "/refunds"],
+];
+
+const bookingActions = [
+  [
+    "Track a booking",
+    "Open Bookings and select the order to view its latest status.",
+    "/booking#track",
+  ],
+  [
+    "Fix a payment issue",
+    "Check confirmation before retrying a pending or interrupted payment.",
+    "/booking#payment",
+  ],
+  [
+    "Get order-specific help",
+    "Use Help & Support inside the Testified app with your booking details.",
+    "/faq#support",
+  ],
 ];
 
 export default function Home() {
@@ -49,95 +79,62 @@ export default function Home() {
     <SiteShell>
       <main>
         <section className="home-hero">
-          <div className="home-hero__glow home-hero__glow--one" />
-          <div className="home-hero__glow home-hero__glow--two" />
-          <div className="shell home-hero__grid">
-            <div className="home-hero__content">
-              <div className="eyebrow-pill">
-                <span className="eyebrow-pill__dot" />
-                TESTIFIED HELP CENTER
-              </div>
-              <h1>
-                Answers for every step
-                <span> of your test.</span>
-              </h1>
-              <p>
-                Simple guidance for booking, prescription upload, home
-                collection, partner labs, payments, and reports.
-              </p>
+          <div className="shell home-hero__inner">
+            <p className="home-hero__label">Testified Help Center</p>
+            <h1>How can we help?</h1>
+            <p className="home-hero__summary">
+              Find clear guidance for test booking, prescription review, home
+              collection, partner labs, payments, reports, and policies.
+            </p>
+            <div id="search">
               <HelpSearch />
-              <div className="hero-quick-links" aria-label="Popular help topics">
-                <span>Popular:</span>
-                <Link href="/booking#prescription">Upload prescription</Link>
-                <Link href="/booking#track">Track booking</Link>
-                <Link href="/refunds">Refunds</Link>
-              </div>
             </div>
-
-            <div className="journey-card" aria-label="Example booking journey">
-              <div className="journey-card__top">
-                <div>
-                  <span className="mini-label">YOUR TEST JOURNEY</span>
-                  <strong>Clear updates. No guesswork.</strong>
-                </div>
-                <span className="secure-chip">PRIVATE</span>
-              </div>
-              <div className="journey-list">
-                <div className="journey-item journey-item--done">
-                  <span className="journey-dot">✓</span>
-                  <div>
-                    <strong>Booking confirmed</strong>
-                    <small>Tests and appointment saved</small>
-                  </div>
-                  <span className="journey-time">09:40</span>
-                </div>
-                <div className="journey-line" />
-                <div className="journey-item journey-item--active">
-                  <span className="journey-dot">2</span>
-                  <div>
-                    <strong>Agent assigned</strong>
-                    <small>A verified agent accepted</small>
-                  </div>
-                  <span className="live-chip">LIVE</span>
-                </div>
-                <div className="journey-line journey-line--muted" />
-                <div className="journey-item">
-                  <span className="journey-dot">3</span>
-                  <div>
-                    <strong>Sample collection</strong>
-                    <small>Updates appear in Bookings</small>
-                  </div>
-                </div>
-              </div>
-              <div className="journey-note">
-                <span className="journey-note__icon">i</span>
-                You stay in control—review every mapped test before payment.
-              </div>
+            <div className="hero-quick-links" aria-label="Popular searches">
+              <span>Popular:</span>
+              <Link href="/booking#prescription">Upload a prescription</Link>
+              <Link href="/booking#track">Track a booking</Link>
+              <Link href="/refunds">Refunds</Link>
             </div>
           </div>
         </section>
 
-        <section className="section section--lifted">
+        <section className="booking-support">
+          <div className="shell booking-support__inner">
+            <div>
+              <span>Existing booking</span>
+              <h2>Get help with an active test or appointment</h2>
+            </div>
+            <p>
+              Keep your booking details ready. The latest status and
+              order-specific support are available from the Testified app.
+            </p>
+            <Link className="button button--primary" href="/faq#support">
+              View support options
+              <span aria-hidden>→</span>
+            </Link>
+          </div>
+        </section>
+
+        <section className="section">
           <div className="shell">
-            <div className="section-heading">
+            <div className="section-heading section-heading--compact">
               <div>
-                <span className="kicker">BROWSE HELP</span>
+                <span className="kicker">Browse help</span>
                 <h2>What do you need help with?</h2>
               </div>
               <p>
-                Follow a complete guide or jump straight to one part of your
-                booking.
+                Choose a topic to find step-by-step guidance and related
+                policies.
               </p>
             </div>
-            <div className="help-card-grid">
-              {helpCards.map((card) => (
-                <Link className="help-card" href={card.href} key={card.title}>
-                  <span className="help-card__number">{card.number}</span>
-                  <span className="help-card__eyebrow">{card.eyebrow}</span>
-                  <h3>{card.title}</h3>
-                  <p>{card.description}</p>
-                  <span className="text-link">
-                    Read guide <span aria-hidden>→</span>
+            <div className="topic-grid">
+              {helpTopics.map((topic) => (
+                <Link className="topic-card" href={topic.href} key={topic.title}>
+                  <span className="topic-card__label">{topic.label}</span>
+                  <h3>{topic.title}</h3>
+                  <p>{topic.description}</p>
+                  <span className="topic-card__link">
+                    View articles <span aria-hidden>→</span>
                   </span>
                 </Link>
               ))}
@@ -145,118 +142,99 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section section--ivory">
-          <div className="shell">
-            <div className="path-card">
-              <div className="path-card__intro">
-                <span className="kicker kicker--light">THE SIMPLE PATH</span>
-                <h2>From request to report</h2>
-                <p>
-                  Whether you know the test or only have a prescription, the
-                  app leads you through the same clear checkpoints.
-                </p>
-                <Link className="button button--coral" href="/how-it-works">
-                  See the full journey
-                </Link>
+        <section className="section section--muted">
+          <div className="shell support-columns">
+            <div className="popular-articles">
+              <div className="section-heading section-heading--stacked">
+                <span className="kicker">Popular articles</span>
+                <h2>Frequently visited guidance</h2>
               </div>
-              <ol className="stage-list">
-                {stages.map(([title, description], index) => (
-                  <li key={title}>
-                    <span className="stage-list__number">{index + 1}</span>
-                    <div>
-                      <strong>{title}</strong>
-                      <p>{description}</p>
-                    </div>
-                  </li>
+              <div className="article-link-list">
+                {popularArticles.map(([title, href]) => (
+                  <Link href={href} key={title}>
+                    <span>{title}</span>
+                    <span aria-hidden>→</span>
+                  </Link>
                 ))}
-              </ol>
+              </div>
             </div>
+
+            <aside className="booking-panel">
+              <span className="kicker kicker--light">Booking support</span>
+              <h2>Start with the booking, not a new request.</h2>
+              <p>
+                For an active order, first check Bookings in the app. This
+                avoids duplicate payments or appointments.
+              </p>
+              <div className="booking-action-list">
+                {bookingActions.map(([title, description, href]) => (
+                  <Link href={href} key={title}>
+                    <strong>{title}</strong>
+                    <span>{description}</span>
+                  </Link>
+                ))}
+              </div>
+            </aside>
           </div>
         </section>
 
         <section className="section">
-          <div className="shell feature-split">
-            <div className="feature-split__visual">
-              <img
-                src="/images/booking-calendar.png"
-                alt=""
-                className="feature-image"
-              />
-              <div className="floating-proof">
-                <span>✓</span>
-                <div>
-                  <strong>Review before you pay</strong>
-                  <small>Tests, price, slot & address</small>
-                </div>
-              </div>
-            </div>
-            <div className="feature-split__content">
-              <span className="kicker">PRESCRIPTION BOOKING</span>
-              <h2>Upload once. Approve every detail.</h2>
-              <p className="lead">
-                Take or select a clear prescription photo. You preview it
-                before upload, then the medical review team maps the tests for
-                your approval.
+          <div className="shell process-section">
+            <div className="section-heading section-heading--stacked">
+              <span className="kicker">How booking works</span>
+              <h2>A clear path from request to report</h2>
+              <p>
+                The same core checkpoints apply whether you choose tests
+                yourself or begin with a prescription.
               </p>
-              <ul className="clean-checks">
-                <li>
-                  <span>01</span>
-                  Preview the prescription before sending
-                </li>
-                <li>
-                  <span>02</span>
-                  Review each mapped test and the final price
-                </li>
-                <li>
-                  <span>03</span>
-                  Choose a collection or lab-appointment slot
-                </li>
-              </ul>
-              <Link className="button button--navy" href="/booking#prescription">
-                Learn prescription booking
-              </Link>
             </div>
+            <ol className="process-list">
+              <li>
+                <span>1</span>
+                <div>
+                  <strong>Choose or upload</strong>
+                  <p>Select known tests or upload a clear prescription.</p>
+                </div>
+              </li>
+              <li>
+                <span>2</span>
+                <div>
+                  <strong>Review details</strong>
+                  <p>Check tests, price, address, service mode, and slot.</p>
+                </div>
+              </li>
+              <li>
+                <span>3</span>
+                <div>
+                  <strong>Confirm booking</strong>
+                  <p>Complete secure payment and wait for verification.</p>
+                </div>
+              </li>
+              <li>
+                <span>4</span>
+                <div>
+                  <strong>Track progress</strong>
+                  <p>Follow collection, lab processing, and report updates.</p>
+                </div>
+              </li>
+            </ol>
+            <Link className="text-link" href="/how-it-works">
+              Read the complete process <span aria-hidden>→</span>
+            </Link>
           </div>
         </section>
 
-        <section className="section section--soft-blue">
-          <div className="shell faq-preview">
-            <div className="faq-preview__intro">
-              <span className="kicker">GOOD TO KNOW</span>
-              <h2>Quick answers</h2>
-              <p>
-                The details people most often want before placing a booking.
-              </p>
-              <Link className="text-link text-link--large" href="/faq">
-                View all FAQs <span aria-hidden>→</span>
-              </Link>
+        <section className="section section--policy">
+          <div className="shell policy-strip">
+            <div>
+              <span className="kicker">Policies and safety</span>
+              <h2>Know the terms before you book</h2>
             </div>
-            <div className="faq-stack">
-              <details>
-                <summary>Can I choose my collection agent?</summary>
-                <p>
-                  Agent selection is handled by Testified. A verified agent
-                  accepts your confirmed, scheduled booking based on service
-                  availability.
-                </p>
-              </details>
-              <details>
-                <summary>How is a partner lab chosen?</summary>
-                <p>
-                  The available lab is confirmed using test capability,
-                  location, appointment availability, and the required service
-                  mode. Visit instructions are shared with you.
-                </p>
-              </details>
-              <details>
-                <summary>When is my booking confirmed?</summary>
-                <p>
-                  Your selected tests and appointment are saved first. The
-                  booking confirms after secure payment is successfully
-                  verified.
-                </p>
-              </details>
-            </div>
+            <nav aria-label="Policy links">
+              <Link href="/terms">Terms of service</Link>
+              <Link href="/privacy">Privacy policy</Link>
+              <Link href="/refunds">Refund policy</Link>
+            </nav>
           </div>
         </section>
       </main>
