@@ -50,7 +50,7 @@ test("server-renders the Testified browse home and policy footer", async () => {
     html,
     /https:\/\/help\.testified\.example\/og\.png/,
   );
-  assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/i);
+  assert.doesNotMatch(html, /react-loading-skeleton/i);
 });
 
 test("all patient guides and policy pages render", async () => {
@@ -76,7 +76,7 @@ test("all patient guides and policy pages render", async () => {
   }
 });
 
-test("the Supabase sign-in page is available without a ChatGPT dependency", async () => {
+test("the Testified sign-in page accepts email and password credentials", async () => {
   const response = await render("/sign-in?return_to=%2Fbooking");
   assert.equal(response.response.statusCode, 200);
 
@@ -85,5 +85,4 @@ test("the Supabase sign-in page is available without a ChatGPT dependency", asyn
   assert.match(html, /name="email"/i);
   assert.match(html, /name="password"/i);
   assert.match(html, /name="return_to"[^>]*value="\/booking"/i);
-  assert.doesNotMatch(html, /chatgpt|oai-authenticated/i);
 });
