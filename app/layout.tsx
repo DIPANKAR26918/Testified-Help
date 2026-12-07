@@ -13,38 +13,37 @@ export async function generateMetadata(): Promise<Metadata> {
     (host.startsWith("localhost") ? "http" : "https");
   const origin = `${protocol}://${host}`;
   const description =
-    "Guidance for Testified test booking, prescription upload, home collection, partner labs, payments, reports, and policies.";
+    "Explore how Testified helps you arrange diagnostic tests, review booking details, and follow service updates.";
 
   return {
     metadataBase: new URL(origin),
     title: {
-      default: "Testified Help Center",
-      template: "%s | Testified Help",
+      default: "Testified | Easier diagnostic test bookings",
+      template: "%s | Testified",
     },
     description,
     icons: {
-      icon: "/brand/testified-mark.png",
-      shortcut: "/brand/testified-mark.png",
-      apple: "/brand/testified-mark.png",
+      icon: "/favicon.svg",
+      shortcut: "/favicon.svg",
     },
     openGraph: {
       type: "website",
-      title: "Testified Help Center",
+      title: "Testified | Easier diagnostic test bookings",
       description,
       url: origin,
-      siteName: "Testified Help Center",
+      siteName: "Testified",
       images: [
         {
           url: `${origin}/og.png`,
           width: 1740,
           height: 904,
-          alt: "Testified Help Center — How can we help?",
+          alt: "Testified — Easier diagnostic test bookings",
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Testified Help Center",
+      title: "Testified | Easier diagnostic test bookings",
       description,
       images: [`${origin}/og.png`],
     },

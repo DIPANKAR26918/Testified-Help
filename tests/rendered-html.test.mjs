@@ -1,43 +1,51 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import next from "next";
+import { createRequestResponseMocks } from "next/dist/server/lib/mock-request.js";
 
-const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
-const { default: worker } = await import(workerUrl.href);
+const app = next({ dev: false, dir: process.cwd() });
+await app.prepare();
+
+test.after(() => app.close());
 
 async function render(path = "/") {
-  return worker.fetch(
-    new Request(`https://help.testified.example${path}`, {
-      headers: {
-        accept: "text/html",
-        host: "help.testified.example",
-        "x-forwarded-host": "help.testified.example",
-        "x-forwarded-proto": "https",
-      },
-    }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
-      },
+  const url = new URL(path, "https://help.testified.example");
+  const { req, res } = createRequestResponseMocks({
+    url: `${url.pathname}${url.search}`,
+    headers: {
+      accept: "text/html",
+      host: "help.testified.example",
+      "x-forwarded-host": "help.testified.example",
+      "x-forwarded-proto": "https",
     },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
-  );
+  });
+
+  await app.getRequestHandler()(req, res);
+  await res.hasStreamed;
+
+  return { html: Buffer.concat(res.buffers).toString("utf8"), response: res };
 }
 
-test("server-renders the finished Testified help home", async () => {
+test("server-renders the Testified browse home and policy footer", async () => {
   const response = await render();
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
+  assert.equal(response.response.statusCode, 200);
+  assert.match(
+    response.response.getHeader("content-type")?.toString() ?? "text/html",
+    /^text\/html\b/i,
+  );
 
-  const html = await response.text();
-  assert.match(html, /<title>Testified Help Center<\/title>/i);
-  assert.match(html, /How can we help\?/);
-  assert.match(html, /What do you need help with\?/);
-  assert.match(html, /A clear path from request to report/);
+  const { html } = response;
+  assert.match(
+    html,
+    /<title>Testified \| Easier diagnostic test bookings<\/title>/i,
+  );
+  assert.match(html, /Health testing, made easier\./);
+  assert.match(html, /Browse by need/);
+  assert.match(html, /Quick answers for your booking/);
   assert.match(html, /href="\/refunds"/);
+  assert.match(html, /href="\/privacy">Privacy policy<\/a>/);
+  assert.match(html, /href="\/about">About us<\/a>/);
+  assert.match(html, /class="brand__mark"[^>]*>Td/);
   assert.match(
     html,
     /https:\/\/help\.testified\.example\/og\.png/,
@@ -51,17 +59,31 @@ test("all patient guides and policy pages render", async () => {
     ["/booking", /Book the right way for you/],
     ["/agents-labs", /How agents and partner labs are chosen/],
     ["/faq", /A quick answer is probably here/],
+    ["/about", /Making diagnostic bookings easier to follow/],
     ["/terms", /Terms for using Testified/],
     ["/privacy", /Your medical information deserves care/],
     ["/refunds", /Fair outcomes for changed plans and payment issues/],
+    ["/sign-in", /Sign in to Testified/],
   ];
 
   for (const [path, expected] of routes) {
     const response = await render(path);
-    assert.equal(response.status, 200, `${path} should render`);
-    const html = await response.text();
+    assert.equal(response.response.statusCode, 200, `${path} should render`);
+    const { html } = response;
     assert.match(html, expected);
-    assert.match(html, /Profile/);
-    assert.match(html, /Help &amp; Support|Help & Support/);
+    assert.match(html, /Privacy policy/);
+    assert.match(html, /About us/);
   }
+});
+
+test("the Supabase sign-in page is available without a ChatGPT dependency", async () => {
+  const response = await render("/sign-in?return_to=%2Fbooking");
+  assert.equal(response.response.statusCode, 200);
+
+  const { html } = response;
+  assert.match(html, /action=.*\/sign-in/i);
+  assert.match(html, /name="email"/i);
+  assert.match(html, /name="password"/i);
+  assert.match(html, /name="return_to"[^>]*value="\/booking"/i);
+  assert.doesNotMatch(html, /chatgpt|oai-authenticated/i);
 });

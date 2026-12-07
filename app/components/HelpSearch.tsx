@@ -72,7 +72,7 @@ export function HelpSearch() {
   return (
     <div className="help-search">
       <label htmlFor="help-search-input" className="sr-only">
-        Search the Testified Help Center
+        Search Testified guides
       </label>
       <div className="help-search__field">
         <span className="help-search__icon" aria-hidden>
@@ -86,7 +86,7 @@ export function HelpSearch() {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search booking, prescription, payment, report..."
+          placeholder="Search booking, prescriptions, payments, reports..."
           autoComplete="off"
         />
         <span className="help-search__hint">Search</span>
