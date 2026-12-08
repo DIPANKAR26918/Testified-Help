@@ -23,12 +23,12 @@ export function ArticleLayout({
   note?: string;
 }) {
   return (
-    <SiteShell>
+    <SiteShell variant="help">
       <main>
         <section className="article-hero">
           <div className="shell">
             <nav className="breadcrumbs" aria-label="Breadcrumb">
-              <Link href="/">Help Center</Link>
+              <Link href="/help">Help centre</Link>
               <span>/</span>
               <span>{eyebrow}</span>
             </nav>
