@@ -1,4 +1,4 @@
-import { ArticleLayout } from "../components/ArticleLayout";
+import { LegalDocumentLayout } from "../components/LegalDocumentLayout";
 import { Callout, DefinitionGrid } from "../components/ContentBlocks";
 
 export const metadata = {
@@ -9,8 +9,7 @@ export const metadata = {
 
 export default function RefundsPage() {
   return (
-    <ArticleLayout
-      eyebrow="REFUND & CANCELLATION POLICY"
+    <LegalDocumentLayout
       title="Fair outcomes for changed plans and payment issues."
       description="Refund eligibility depends on whether payment was captured, the stage of the booking, and whether collection, a lab visit, or testing has already begun."
       note="Effective date: 29 July 2026"
@@ -180,6 +179,6 @@ export default function RefundsPage() {
           PIN, password, or OTP.
         </p>
       </section>
-    </ArticleLayout>
+    </LegalDocumentLayout>
   );
 }
