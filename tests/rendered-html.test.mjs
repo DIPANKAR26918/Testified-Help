@@ -9,13 +9,13 @@ await app.prepare();
 test.after(() => app.close());
 
 async function render(path = "/") {
-  const url = new URL(path, "https://help.testified.example");
+  const url = new URL(path, "https://testified.example");
   const { req, res } = createRequestResponseMocks({
     url: `${url.pathname}${url.search}`,
     headers: {
       accept: "text/html",
-      host: "help.testified.example",
-      "x-forwarded-host": "help.testified.example",
+      host: "testified.example",
+      "x-forwarded-host": "testified.example",
       "x-forwarded-proto": "https",
     },
   });
@@ -26,7 +26,7 @@ async function render(path = "/") {
   return { html: Buffer.concat(res.buffers).toString("utf8"), response: res };
 }
 
-test("server-renders the Testified browse home and policy footer", async () => {
+test("the root route presents Testified as the official product website", async () => {
   const response = await render();
   assert.equal(response.response.statusCode, 200);
   assert.match(
@@ -35,33 +35,38 @@ test("server-renders the Testified browse home and policy footer", async () => {
   );
 
   const { html } = response;
-  assert.match(
-    html,
-    /<title>Testified \| Easier diagnostic test bookings<\/title>/i,
-  );
-  assert.match(html, /Health testing, made easier\./);
-  assert.match(html, /Browse by need/);
-  assert.match(html, /Quick answers for your booking/);
+  assert.match(html, /<title>Testified \| Easier diagnostic test bookings<\/title>/i);
+  assert.match(html, /Healthcare testing, with a simpler journey/);
+  assert.match(html, /THE TESTIFIED APP/);
+  assert.match(html, /Start with what you have/);
+  assert.match(html, /Home sample collection/);
+  assert.match(html, /Partner lab visit/);
+  assert.match(html, /href="\/privacy"/);
+  assert.match(html, /href="\/terms"/);
   assert.match(html, /href="\/refunds"/);
-  assert.match(html, /href="\/privacy">Privacy policy<\/a>/);
-  assert.match(html, /href="\/about">About us<\/a>/);
-  assert.match(html, /class="brand__mark"[^>]*>Td/);
-  assert.match(
-    html,
-    /https:\/\/help\.testified\.example\/og\.png/,
-  );
+  assert.match(html, /class="brand__wordmark">testified/);
+  assert.doesNotMatch(html, /The Testified guide|Browse by need|Popular guidance/);
+  assert.match(html, /https:\/\/testified\.example\/og\.png/);
   assert.doesNotMatch(html, /react-loading-skeleton/i);
 });
 
-test("all patient guides and policy pages render", async () => {
+test("the Help Centre remains available on its own route", async () => {
+  const response = await render("/help");
+  assert.equal(response.response.statusCode, 200);
+  assert.match(response.html, /How can we help/);
+  assert.match(response.html, /TESTIFIED SUPPORT/);
+  assert.match(response.html, /Search booking, prescriptions, payments, reports/);
+});
+
+test("product information, help articles and policy pages render", async () => {
   const routes = [
-    ["/how-it-works", /Your test journey, made clear/],
+    ["/how-it-works", /A guided journey, from test request to report update/],
     ["/booking", /Book the right way for you/],
     ["/agents-labs", /How agents and partner labs are chosen/],
     ["/faq", /A quick answer is probably here/],
-    ["/about", /Making diagnostic bookings easier to follow/],
+    ["/about", /Making diagnostic bookings easier to understand/],
     ["/terms", /Terms for using Testified/],
-    ["/privacy", /Your medical information deserves care/],
+    ["/privacy", /Privacy Policy/],
     ["/refunds", /Fair outcomes for changed plans and payment issues/],
     ["/sign-in", /Sign in to Testified/],
   ];
@@ -72,7 +77,19 @@ test("all patient guides and policy pages render", async () => {
     const { html } = response;
     assert.match(html, expected);
     assert.match(html, /Privacy policy/);
-    assert.match(html, /About us/);
+    assert.match(html, /About Testified|About us/);
+  }
+});
+
+test("legal pages use the dedicated formal document layout", async () => {
+  for (const path of ["/privacy", "/terms", "/refunds"]) {
+    const response = await render(path);
+    assert.equal(response.response.statusCode, 200, `${path} should render`);
+    assert.match(response.html, /LEGAL INFORMATION/);
+    assert.match(response.html, /DOCUMENT CONTENTS/);
+    assert.match(response.html, /legal-toc__desktop/);
+    assert.match(response.html, /END OF DOCUMENT/);
+    assert.doesNotMatch(response.html, /Search Testified guides/);
   }
 });
 
