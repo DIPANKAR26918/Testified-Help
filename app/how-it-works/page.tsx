@@ -1,170 +1,117 @@
 import Link from "next/link";
-import { ArticleLayout } from "../components/ArticleLayout";
-import {
-  Callout,
-  DefinitionGrid,
-  StepList,
-} from "../components/ContentBlocks";
+import { SiteShell } from "../components/SiteShell";
+
+const steps = [
+  ["01", "Choose or upload", "Select tests from the catalogue or upload a prescription for review."],
+  ["02", "Review the details", "Check the proposed tests, service option, price, address and available slot."],
+  ["03", "Confirm the booking", "Complete the payment through the checkout shown in the app."],
+  ["04", "Follow the updates", "Track the service progress and report status from your booking."],
+];
 
 export const metadata = {
   title: "How Testified Works",
   description:
-    "A clear overview of choosing tests, prescription review, booking, sample collection, lab testing, and reports.",
+    "Understand how to choose tests, submit a prescription, confirm a diagnostic booking and follow service updates with Testified.",
 };
 
 export default function HowItWorksPage() {
   return (
-    <ArticleLayout
-      eyebrow="HOW IT WORKS"
-      title="Your test journey, made clear."
-      description="Testified connects your test request, appointment, verified service team, diagnostic lab, payment, and status updates in one guided flow."
-      toc={[
-        { href: "#overview", label: "At a glance" },
-        { href: "#two-ways", label: "Two ways to begin" },
-        { href: "#journey", label: "The complete journey" },
-        { href: "#updates", label: "Status updates" },
-        { href: "#control", label: "What you control" },
-      ]}
-    >
-      <section id="overview">
-        <span className="section-number">01</span>
-        <h2>At a glance</h2>
-        <p className="article-lead">
-          Start with the test names you know, or simply upload the
-          prescription you received. Testified helps turn that request into a
-          confirmed diagnostic booking, keeps you informed during collection
-          and testing, and lets you follow the report journey.
-        </p>
-        <DefinitionGrid
-          items={[
-            {
-              title: "For a known test",
-              text: "Search the catalogue, select compatible tests, review the price, and choose an appointment.",
-            },
-            {
-              title: "For a prescription",
-              text: "Upload a clear photo and wait for the mapped test list. Nothing is booked until you review it.",
-            },
-            {
-              title: "For every booking",
-              text: "Confirm the service mode and slot, pay securely, then track progress from Bookings.",
-            },
-            {
-              title: "For your privacy",
-              text: "Prescription files are kept private and made available only through controlled access.",
-            },
-          ]}
-        />
-      </section>
-
-      <section id="two-ways">
-        <span className="section-number">02</span>
-        <h2>Two ways to begin</h2>
-        <div className="route-comparison">
-          <div className="route-card route-card--blue">
-            <span>OPTION A</span>
-            <h3>Choose tests yourself</h3>
-            <p>
-              Best when you already know the test names. Search, compare
-              details, and add compatible tests to one booking.
-            </p>
-            <Link href="/booking#choose-tests">Direct booking guide →</Link>
-          </div>
-          <div className="route-card route-card--coral">
-            <span>OPTION B</span>
-            <h3>Upload a prescription</h3>
-            <p>
-              Best when a doctor has written the tests. The medical review team
-              maps them for you to approve.
-            </p>
-            <Link href="/booking#prescription">Prescription guide →</Link>
-          </div>
-        </div>
-        <Callout title="Home collection and lab visits stay separate">
-          Tests that require a lab visit cannot be combined with home-collection
-          tests in the same booking. The app will guide you to create separate
-          bookings when needed.
-        </Callout>
-      </section>
-
-      <section id="journey">
-        <span className="section-number">03</span>
-        <h2>The complete journey</h2>
-        <StepList
-          steps={[
-            {
-              title: "Tell us what you need",
-              text: "Select one or more tests, or preview and upload a clear prescription image.",
-            },
-            {
-              title: "Review the service details",
-              text: "Check test names, preparation notes, service mode, price, address, and appointment slot.",
-            },
-            {
-              title: "Confirm with secure payment",
-              text: "Your booking confirms after payment is successfully verified. Closing or cancelling payment does not confirm it.",
-            },
-            {
-              title: "A verified agent accepts the booking",
-              text: "For scheduled fulfillment, an available verified agent is assigned after confirmation. You do not need to find one yourself.",
-            },
-            {
-              title: "Collection or lab visit happens",
-              text: "For home collection, the agent travels to your address. For lab visits, follow the confirmed appointment instructions.",
-            },
-            {
-              title: "The lab processes the sample",
-              text: "Your booking timeline shows when the sample reaches the lab, moves into processing, and the report becomes ready.",
-            },
-            {
-              title: "Receive your report update",
-              text: "The app notifies you as the report becomes ready and as the final delivery step is completed.",
-            },
-          ]}
-        />
-      </section>
-
-      <section id="updates">
-        <span className="section-number">04</span>
-        <h2>How updates appear</h2>
-        <p>
-          Open <strong>Bookings</strong> and select an order to see the latest
-          stage. Wording can vary slightly by booking type, but the core
-          sequence is consistent.
-        </p>
-        <div className="status-flow" aria-label="Typical booking status flow">
-          {[
-            "Confirmed",
-            "Agent assigned",
-            "Collected",
-            "At lab",
-            "Processing",
-            "Report ready",
-          ].map((status, index) => (
-            <div key={status}>
-              <span>{index + 1}</span>
-              <strong>{status}</strong>
+    <SiteShell>
+      <main>
+        <section className="subpage-hero">
+          <div className="shell subpage-hero__inner">
+            <div>
+              <span className="eyebrow">HOW IT WORKS</span>
+              <h1>A guided journey, from test request to report update.</h1>
+              <p>
+                Testified brings the key steps of a diagnostic booking into
+                one app experience, with details available for review along
+                the way.
+              </p>
             </div>
-          ))}
-        </div>
-      </section>
+            <div className="subpage-hero__aside">
+              <span>START WHERE YOU ARE</span>
+              <strong>Know the test? Choose it. Have a prescription? Start there.</strong>
+            </div>
+          </div>
+        </section>
 
-      <section id="control">
-        <span className="section-number">05</span>
-        <h2>What stays in your control</h2>
-        <ul className="article-checks">
-          <li>Which suggested or mapped tests you approve</li>
-          <li>The available appointment slot you select</li>
-          <li>Your home-collection address, when that mode is supported</li>
-          <li>Whether to continue to payment and confirm the booking</li>
-          <li>When to contact support about a cancellation or service issue</li>
-        </ul>
-        <Callout title="Testified is not an emergency service" tone="coral">
-          The app supports diagnostic bookings and related coordination. For a
-          medical emergency or urgent clinical advice, contact local emergency
-          services or a qualified healthcare professional.
-        </Callout>
-      </section>
-    </ArticleLayout>
+        <section className="marketing-section">
+          <div className="shell">
+            <div className="section-heading section-heading--compact">
+              <div>
+                <span className="eyebrow">THE BOOKING FLOW</span>
+                <h2>Four clear stages.</h2>
+              </div>
+              <p>Review the information at each stage before you move ahead.</p>
+            </div>
+            <ol className="journey-steps journey-steps--large">
+              {steps.map(([number, title, description]) => (
+                <li key={number}>
+                  <span>{number}</span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="marketing-section marketing-section--soft">
+          <div className="shell">
+            <div className="section-heading section-heading--compact">
+              <div>
+                <span className="eyebrow">CHOOSE YOUR STARTING POINT</span>
+                <h2>Two ways to begin.</h2>
+              </div>
+            </div>
+            <div className="path-grid">
+              <Link className="path-item" href="/booking#choose-tests">
+                <span className="path-item__number">A</span>
+                <div>
+                  <h3>Choose tests yourself</h3>
+                  <p>Search the catalogue, review the details and select compatible tests.</p>
+                  <span className="path-item__link">Direct booking guide →</span>
+                </div>
+              </Link>
+              <Link className="path-item" href="/booking#prescription">
+                <span className="path-item__number">B</span>
+                <div>
+                  <h3>Upload a prescription</h3>
+                  <p>Submit a clear image, review the mapped test list and approve what you need.</p>
+                  <span className="path-item__link">Prescription booking guide →</span>
+                </div>
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        <section className="service-band">
+          <div className="shell service-band__grid">
+            <div>
+              <span className="eyebrow">SERVICE FULFILMENT</span>
+              <h2>Home collection or partner lab visit.</h2>
+              <p>
+                The available route depends on the test, service area and
+                appointment capacity. Tests requiring different fulfilment
+                paths may need separate bookings.
+              </p>
+            </div>
+            <div className="service-list">
+              <Link href="/booking#home-collection">
+                <span>01</span>
+                <div><strong>Home sample collection</strong><small>See how address and collection slots work.</small></div>
+                <span aria-hidden="true">→</span>
+              </Link>
+              <Link href="/agents-labs#partner-labs">
+                <span>02</span>
+                <div><strong>Partner lab visit</strong><small>Understand how a suitable facility is confirmed.</small></div>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+    </SiteShell>
   );
 }
