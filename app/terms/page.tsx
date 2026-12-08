@@ -1,4 +1,4 @@
-import { ArticleLayout } from "../components/ArticleLayout";
+import { LegalDocumentLayout } from "../components/LegalDocumentLayout";
 import { Callout } from "../components/ContentBlocks";
 
 export const metadata = {
@@ -9,8 +9,7 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <ArticleLayout
-      eyebrow="TERMS OF SERVICE"
+    <LegalDocumentLayout
       title="Terms for using Testified."
       description="These terms explain the rules that apply when you create an account, request diagnostic services, upload a prescription, make a payment, or use Testified support."
       note="Effective date: 29 July 2026"
@@ -182,6 +181,6 @@ export default function TermsPage() {
           <strong>Profile → Help & Support</strong> in the Testified app.
         </p>
       </section>
-    </ArticleLayout>
+    </LegalDocumentLayout>
   );
 }
