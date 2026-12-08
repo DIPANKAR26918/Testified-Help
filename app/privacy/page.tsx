@@ -1,4 +1,4 @@
-import { ArticleLayout } from "../components/ArticleLayout";
+import { LegalDocumentLayout } from "../components/LegalDocumentLayout";
 import { Callout, DefinitionGrid } from "../components/ContentBlocks";
 
 export const metadata = {
@@ -9,19 +9,18 @@ export const metadata = {
 
 export default function PrivacyPage() {
   return (
-    <ArticleLayout
-      eyebrow="PRIVACY POLICY"
-      title="Your medical information deserves care."
-      description="This policy explains what Testified collects, why it is used, who receives it, and the safeguards applied to prescription and booking data."
+    <LegalDocumentLayout
+      title="Privacy Policy"
+      description="How Testified handles personal information when you use the app and its diagnostic booking services."
       note="Effective date: 29 July 2026"
       toc={[
-        { href: "#collect", label: "What we collect" },
-        { href: "#use", label: "How we use it" },
-        { href: "#share", label: "Who receives it" },
-        { href: "#security", label: "Security" },
-        { href: "#retention", label: "Retention" },
-        { href: "#choices", label: "Your choices" },
-        { href: "#contact", label: "Contact" },
+        { href: "#collect", label: "Information we collect" },
+        { href: "#use", label: "How we use information" },
+        { href: "#share", label: "Information sharing" },
+        { href: "#security", label: "Data security" },
+        { href: "#retention", label: "Data retention" },
+        { href: "#choices", label: "Your choices and rights" },
+        { href: "#contact", label: "Contact and requests" },
       ]}
     >
       <section id="collect">
@@ -38,15 +37,15 @@ export default function PrivacyPage() {
               text: "Prescription images, selected or mapped tests, preparation details, order history, sample and report statuses.",
             },
             {
-              title: "Fulfillment information",
-              text: "Collection address, appointment slot, service mode, assigned agent, partner-lab, and order timeline.",
+              title: "Fulfilment information",
+              text: "Collection address, appointment slot, service mode, assigned agent, partner lab, and order timeline.",
             },
             {
               title: "Payment information",
               text: "Amount, payment status, provider references, and refund records. Testified does not need your card PIN or UPI PIN.",
             },
             {
-              title: "Device & support information",
+              title: "Device and support information",
               text: "Notification token, app and device diagnostics, support messages, and information needed to investigate an issue.",
             },
             {
@@ -62,7 +61,7 @@ export default function PrivacyPage() {
         <h2>How we use information</h2>
         <ul className="policy-list">
           <li>Create and secure your account</li>
-          <li>Prepare, confirm, fulfill, and track diagnostic bookings</li>
+          <li>Prepare, confirm, fulfil, and track diagnostic bookings</li>
           <li>Map prescription content into a test list for your approval</li>
           <li>Coordinate agents, partner labs, appointments, and reports</li>
           <li>Start and verify payments, cancellations, and refunds</li>
@@ -80,25 +79,13 @@ export default function PrivacyPage() {
           permitted by law. Recipients can include:
         </p>
         <ul className="policy-list">
-          <li>
-            Assigned agents and authorized service personnel for the specific
-            order
-          </li>
+          <li>Assigned agents and authorised service personnel for the specific order</li>
           <li>Partner labs that process or report the selected tests</li>
-          <li>
-            Payment providers for checkout, verification, dispute, and refund
-            processing
-          </li>
-          <li>
-            Technology providers that support secure hosting, storage,
-            authentication, notifications, or service monitoring
-          </li>
-          <li>
-            Authorities or professional advisers where disclosure is required
-            by law or necessary to protect rights and safety
-          </li>
+          <li>Payment providers for checkout, verification, dispute, and refund processing</li>
+          <li>Technology providers supporting hosting, storage, authentication, notifications, or monitoring</li>
+          <li>Authorities or professional advisers where disclosure is required by law or necessary to protect rights and safety</li>
         </ul>
-        <Callout title="We do not sell prescription data">
+        <Callout title="Prescription information is not an advertising audience">
           Medical booking and prescription information is used to provide,
           secure, and support Testified services—not sold as an advertising
           audience.
@@ -111,7 +98,7 @@ export default function PrivacyPage() {
         <p>
           Testified uses access controls designed for private medical files.
           Prescription images are stored in a private storage area, and access
-          links are time-limited. Authorized agents receive access only in
+          links are time-limited. Authorised agents receive access only in
           connection with assigned orders, and that access can be removed when
           an assignment changes.
         </p>
@@ -127,8 +114,8 @@ export default function PrivacyPage() {
         <p>
           Information is retained for as long as reasonably needed to provide
           the service, maintain booking and payment records, support reports,
-          resolve disputes, prevent fraud, and meet legal obligations. Different
-          records can have different retention periods.
+          resolve disputes, prevent fraud, and meet legal obligations.
+          Different records can have different retention periods.
         </p>
       </section>
 
@@ -151,12 +138,12 @@ export default function PrivacyPage() {
         <span className="section-number">07</span>
         <h2>Questions or privacy requests</h2>
         <p>
-          Use <strong>Profile → Help & Support</strong> in the Testified app.
-          Explain that your request concerns privacy and provide enough account
-          information for Testified to verify that the request is yours. Never
-          include a payment PIN, OTP, or password.
+          Use <strong>Profile → Help &amp; Support</strong> in the Testified
+          app. Explain that your request concerns privacy and provide enough
+          account information for Testified to verify that the request is
+          yours. Never include a payment PIN, OTP, or password.
         </p>
       </section>
-    </ArticleLayout>
+    </LegalDocumentLayout>
   );
 }
