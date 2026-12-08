@@ -1,85 +1,111 @@
 import Link from "next/link";
 
-export function SiteShell({ children }: { children: React.ReactNode }) {
+export function SiteShell({
+  children,
+  variant = "marketing",
+}: {
+  children: React.ReactNode;
+  variant?: "marketing" | "help";
+}) {
+  const isHelp = variant === "help";
+
   return (
     <div className="site-root">
       <header className="site-header">
         <div className="shell header-inner">
           <Link className="brand" href="/" aria-label="Testified home">
-            <span className="brand__mark" aria-hidden="true">
-              Td
-            </span>
-            <span className="brand__name">Testified</span>
+            <span className="brand__wordmark">testified</span>
+            <span className="brand__registered">HEALTHCARE</span>
           </Link>
-          <nav className="desktop-nav" aria-label="Primary navigation">
-            <Link href="/#browse">Explore</Link>
-            <Link href="/how-it-works">How it works</Link>
-            <Link href="/faq">Help</Link>
-            <Link href="/about">About us</Link>
-          </nav>
-          <Link className="header-action" href="/sign-in">
-            Sign in
-            <span aria-hidden>→</span>
-          </Link>
+
+          {isHelp ? (
+            <>
+              <nav className="desktop-nav" aria-label="Help navigation">
+                <Link href="/help">Help home</Link>
+                <Link href="/booking">Booking guide</Link>
+                <Link href="/faq">FAQs</Link>
+              </nav>
+              <Link className="header-action" href="/">
+                Visit Testified <span aria-hidden="true">↗</span>
+              </Link>
+            </>
+          ) : (
+            <>
+              <nav className="desktop-nav" aria-label="Primary navigation">
+                <Link href="/#product">The app</Link>
+                <Link href="/how-it-works">How it works</Link>
+                <Link href="/about">About us</Link>
+                <Link href="/help">Help &amp; support</Link>
+              </nav>
+              <Link className="header-action" href="/how-it-works">
+                Explore Testified <span aria-hidden="true">→</span>
+              </Link>
+            </>
+          )}
+
           <details className="mobile-nav">
             <summary aria-label="Open navigation">Menu</summary>
             <div className="mobile-nav__panel">
-              <Link href="/#browse">Explore</Link>
-              <Link href="/how-it-works">How it works</Link>
-              <Link href="/booking">Booking</Link>
-              <Link href="/agents-labs">Agents & labs</Link>
-              <Link href="/about">About us</Link>
-              <Link href="/faq">Help & FAQs</Link>
-              <Link href="/sign-in">Sign in</Link>
+              {isHelp ? (
+                <>
+                  <Link href="/help">Help home</Link>
+                  <Link href="/booking">Booking guide</Link>
+                  <Link href="/faq">FAQs</Link>
+                  <Link href="/">Visit Testified</Link>
+                </>
+              ) : (
+                <>
+                  <Link href="/#product">The app</Link>
+                  <Link href="/how-it-works">How it works</Link>
+                  <Link href="/about">About us</Link>
+                  <Link href="/help">Help &amp; support</Link>
+                </>
+              )}
             </div>
           </details>
         </div>
       </header>
+
       {children}
+
       <footer className="site-footer">
         <div className="shell footer-grid">
           <div className="footer-brand">
             <Link className="brand brand--footer" href="/">
-              <span className="brand__mark" aria-hidden="true">
-                Td
-              </span>
-              <span className="brand__name">Testified</span>
+              <span className="brand__wordmark">testified</span>
+              <span className="brand__registered">HEALTHCARE</span>
             </Link>
             <p>
-              A simpler way to arrange diagnostic testing and keep up with your
-              booking.
+              A clearer way to arrange diagnostic tests and follow your
+              booking journey.
             </p>
           </div>
+
           <div>
             <h3>Discover</h3>
-            <Link href="/about">About us</Link>
+            <Link href="/about">About Testified</Link>
             <Link href="/how-it-works">How it works</Link>
-            <Link href="/booking">Book a test</Link>
-            <Link href="/agents-labs">Partner labs</Link>
+            <Link href="/#product">The app</Link>
           </div>
+
           <div>
-            <h3>Help &amp; policies</h3>
-            <Link href="/faq">FAQs</Link>
-            <Link href="/terms">Terms of service</Link>
+            <h3>Support</h3>
+            <Link href="/help">Help centre</Link>
+            <Link href="/booking">Booking guide</Link>
+            <Link href="/agents-labs">Agents &amp; labs</Link>
+            <Link href="/faq">Frequently asked questions</Link>
+          </div>
+
+          <div>
+            <h3>Legal</h3>
             <Link href="/privacy">Privacy policy</Link>
+            <Link href="/terms">Terms of service</Link>
             <Link href="/refunds">Cancellation &amp; refunds</Link>
-          </div>
-          <div>
-            <h3>Contact</h3>
-            <p>
-              Need help with a booking? Find the support options available in
-              the Testified app.
-            </p>
-            <Link className="footer-help-link" href="/faq#support">
-              Contact us <span aria-hidden>→</span>
-            </Link>
           </div>
         </div>
         <div className="shell footer-bottom">
-          <span>© 2026 Testified. All rights reserved.</span>
-          <span>
-            Testified is not a substitute for professional medical advice.
-          </span>
+          <span>© {new Date().getFullYear()} Testified. All rights reserved.</span>
+          <span>Diagnostic booking coordination, made clearer.</span>
         </div>
       </footer>
     </div>
