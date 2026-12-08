@@ -60,9 +60,9 @@ export function LegalDocumentLayout({
               <div className="legal-content__intro">
                 <span>PLEASE READ CAREFULLY</span>
                 <p>
-                  This document explains the terms that apply to the relevant
-                  Testified service. Section headings are provided to help you
-                  navigate the document; please read the full provisions.
+                  This document sets out important information about the relevant
+                  Testified policy. The section headings are provided to help
+                  you navigate the document; please read the full provisions.
                 </p>
               </div>
               {children}
