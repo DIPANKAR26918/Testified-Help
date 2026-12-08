@@ -19,7 +19,7 @@ export function LegalDocumentLayout({
 }) {
   return (
     <SiteShell>
-      <main className="legal-page">
+      <main className="legal-page" id="top">
         <section className="legal-hero">
           <div className="shell">
             <nav className="breadcrumbs" aria-label="Breadcrumb">
@@ -68,7 +68,7 @@ export function LegalDocumentLayout({
               {children}
               <div className="legal-content__end">
                 <span>END OF DOCUMENT</span>
-                <Link href="#top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+                <Link href="#top">
                   Back to top ↑
                 </Link>
               </div>
