@@ -1,78 +1,99 @@
-import { ArticleLayout } from "../components/ArticleLayout";
-import { DefinitionGrid } from "../components/ContentBlocks";
+import Link from "next/link";
+import { SiteShell } from "../components/SiteShell";
+
+const principles = [
+  ["Clarity", "Present the test, appointment and booking information people need to review."],
+  ["Control", "Let people review mapped tests and booking details before they proceed."],
+  ["Visibility", "Keep service progress and report updates accessible from the booking."],
+];
 
 export const metadata = {
   title: "About Testified",
   description:
-    "Learn about Testified, a digital platform for arranging diagnostic test bookings and keeping track of service updates.",
+    "Learn about Testified, a digital platform for arranging diagnostic test bookings and following service updates.",
 };
 
 export default function AboutPage() {
   return (
-    <ArticleLayout
-      eyebrow="ABOUT TESTIFIED"
-      title="Making diagnostic bookings easier to follow."
-      description="Testified brings the key steps of arranging a diagnostic test into one place—from choosing tests or sharing a prescription to following your booking updates."
-      toc={[
-        { href: "#what-we-do", label: "What we do" },
-        { href: "#how-it-helps", label: "How the app helps" },
-        { href: "#our-approach", label: "Our approach" },
-      ]}
-    >
-      <section id="what-we-do">
-        <span className="section-number">01</span>
-        <h2>What we do</h2>
-        <p>
-          Testified is a digital platform for arranging diagnostic test
-          bookings. Depending on availability, you can select tests yourself
-          or submit a prescription for review, choose an available service
-          option, and follow your booking through the app.
-        </p>
-        <p>
-          Test availability, appointment options, and fulfilment depend on your
-          location, the tests requested, and partner capacity.
-        </p>
-      </section>
-
-      <section id="how-it-helps">
-        <span className="section-number">02</span>
-        <h2>How the app helps</h2>
-        <DefinitionGrid
-          items={[
-            {
-              title: "Arrange a booking",
-              text: "Review test details and available service options before confirming.",
-            },
-            {
-              title: "Share a prescription",
-              text: "Submit a prescription for test mapping, then review the proposed list before proceeding.",
-            },
-            {
-              title: "Follow progress",
-              text: "Check booking updates and report status in the app.",
-            },
-            {
-              title: "Get assistance",
-              text: "Use in-app Help & Support for questions about a specific booking.",
-            },
-          ]}
-        />
-      </section>
-
-      <section id="our-approach">
-        <span className="section-number">03</span>
-        <h2>Our approach</h2>
-        <p>
-          We aim to make the booking process clear: show the details that
-          matter, let you review proposed tests and appointment information,
-          and provide updates as the service progresses.
-        </p>
-        <p>
-          Testified helps coordinate diagnostic services. It does not provide
-          a diagnosis, replace a qualified healthcare professional, or provide
-          emergency care.
-        </p>
-      </section>
-    </ArticleLayout>
+    <SiteShell>
+      <main>
+        <section className="subpage-hero">
+          <div className="shell subpage-hero__inner">
+            <div>
+              <span className="eyebrow">ABOUT TESTIFIED</span>
+              <h1>Making diagnostic bookings easier to understand.</h1>
+              <p>
+                Testified is a digital platform designed to bring test
+                selection, prescription-led booking and service updates into
+                one connected experience.
+              </p>
+            </div>
+            <div className="subpage-hero__aside">
+              <span>OUR PURPOSE</span>
+              <strong>Clear information. A more considered booking journey.</strong>
+            </div>
+          </div>
+        </section>
+        <section className="marketing-section">
+          <div className="shell narrative-grid">
+            <div>
+              <span className="eyebrow">WHAT WE DO</span>
+              <h2>One place to arrange and follow a diagnostic booking.</h2>
+            </div>
+            <div>
+              <p>
+                People may begin with a test name or with a prescription from
+                a doctor. Testified helps organise the request, present the
+                booking details for review, and show updates as the service
+                progresses.
+              </p>
+              <p>
+                Availability, appointment choices and fulfilment options
+                depend on location, test requirements and partner capacity.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section className="marketing-section marketing-section--soft">
+          <div className="shell">
+            <div className="section-heading section-heading--compact">
+              <div>
+                <span className="eyebrow">OUR APPROACH</span>
+                <h2>Designed around clarity and control.</h2>
+              </div>
+              <p>
+                The app should make the next step understandable without
+                obscuring the details that matter.
+              </p>
+            </div>
+            <div className="principle-list">
+              {principles.map(([title, description], index) => (
+                <div key={title}>
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="company-band">
+          <div className="shell company-band__inner">
+            <div>
+              <span className="eyebrow">IMPORTANT TO KNOW</span>
+              <h2>Testified coordinates diagnostic services. It is not a medical provider.</h2>
+            </div>
+            <div>
+              <p>
+                Testified does not provide a diagnosis, replace a qualified
+                healthcare professional or provide emergency care. For
+                clinical advice, consult a qualified clinician.
+              </p>
+              <Link href="/privacy" className="text-link">Read our Privacy Policy →</Link>
+            </div>
+          </div>
+        </section>
+      </main>
+    </SiteShell>
   );
 }
