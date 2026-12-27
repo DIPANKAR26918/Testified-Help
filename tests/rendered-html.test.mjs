@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import next from "next";
 import { createRequestResponseMocks } from "next/dist/server/lib/mock-request.js";
@@ -155,8 +156,17 @@ test("legal policy pages use unnumbered headings and paragraph-only content", as
 });
 
 test("website route and anchor navigation does not use smooth scrolling", async () => {
+  const [globalCss, redesignCss] = await Promise.all([
+    readFile("app/globals.css", "utf8"),
+    readFile("app/redesign.css", "utf8"),
+  ]);
+
+  assert.doesNotMatch(globalCss, /scroll-behavior:\s*smooth/i);
+  assert.doesNotMatch(redesignCss, /scroll-behavior:\s*smooth/i);
+  assert.match(globalCss, /scroll-behavior:\s*auto/i);
+  assert.match(redesignCss, /scroll-behavior:\s*auto/i);
+
   const { html } = await render("/");
-  assert.doesNotMatch(html, /scroll-behavior:\s*smooth/i);
   assert.doesNotMatch(html, /scrollIntoView\s*\(/i);
   assert.doesNotMatch(html, /scrollTo\s*\(/i);
 });
