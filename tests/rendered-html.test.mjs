@@ -11,7 +11,7 @@ test.after(() => app.close());
 async function render(path = "/") {
   const url = new URL(path, "https://testified.example");
   const { req, res } = createRequestResponseMocks({
-    url: `${url.pathname}${url.search}`,
+    url: url.pathname + url.search,
     headers: {
       accept: "text/html",
       host: "testified.example",
@@ -65,15 +65,15 @@ test("product information, help articles and policy pages render", async () => {
     ["/agents-labs", /How agents and partner labs are chosen/],
     ["/faq", /A quick answer is probably here/],
     ["/about", /Making diagnostic bookings easier to understand/],
-    ["/terms", /Terms for using Testified/],
+    ["/terms", /Terms of Service/],
     ["/privacy", /Privacy Policy/],
-    ["/refunds", /Fair outcomes for changed plans and payment issues/],
+    ["/refunds", /Refund &amp; Cancellation Policy/],
     ["/sign-in", /Sign in to Testified/],
   ];
 
   for (const [path, expected] of routes) {
     const response = await render(path);
-    assert.equal(response.response.statusCode, 200, `${path} should render`);
+    assert.equal(response.response.statusCode, 200, path + " should render");
     const { html } = response;
     assert.match(html, expected);
     assert.match(html, /Privacy policy/);
@@ -81,16 +81,46 @@ test("product information, help articles and policy pages render", async () => {
   }
 });
 
-test("legal pages use the dedicated formal document layout", async () => {
+test("legal pages use a plain heading-and-paragraph document layout", async () => {
   for (const path of ["/privacy", "/terms", "/refunds"]) {
     const response = await render(path);
-    assert.equal(response.response.statusCode, 200, `${path} should render`);
+    assert.equal(response.response.statusCode, 200, path + " should render");
     assert.match(response.html, /LEGAL INFORMATION/);
     assert.match(response.html, /DOCUMENT CONTENTS/);
     assert.match(response.html, /legal-toc__desktop/);
-    assert.match(response.html, /END OF DOCUMENT/);
-    assert.doesNotMatch(response.html, /Search Testified guides/);
+    assert.match(response.html, /Effective date: 27 December 2026/);
+    assert.doesNotMatch(response.html, /definition-grid|class="callout/);
+    assert.doesNotMatch(response.html, /legal-content__intro|legal-meta/);
   }
+});
+
+test("privacy policy explains medical data, service providers, rights and support", async () => {
+  const { html } = await render("/privacy");
+  assert.match(html, /Prescription images, selected tests, patient details/);
+  assert.match(html, /assigned collection agent/);
+  assert.match(html, /Razorpay/);
+  assert.match(html, /Supabase/);
+  assert.match(html, /Microsoft Clarity/);
+  assert.match(html, /Profile → Help &amp; Support/);
+});
+
+test("terms describe the actual booking and cancellation stages", async () => {
+  const { html } = await render("/terms");
+  assert.match(html, /only before a collection agent has been assigned/);
+  assert.match(html, /automatically initiates a full refund/);
+  assert.match(html, /send an email to the support address/);
+  assert.match(html, /Refund &amp; Cancellation Policy/);
+  assert.match(html, /Nothing in these Terms excludes/);
+});
+
+test("refund policy matches the in-app pre-assignment cancellation flow", async () => {
+  const { html } = await render("/refunds");
+  assert.match(html, /only while no collection agent has been assigned/);
+  assert.match(html, /automatically initiates a full refund/);
+  assert.match(html, /You do not need to send a separate email/);
+  assert.match(html, /Profile → Help &amp; Support/);
+  assert.match(html, /other refund requests/);
+  assert.match(html, /does not take away any right or remedy/);
 });
 
 test("the Testified sign-in page accepts email and password credentials", async () => {
