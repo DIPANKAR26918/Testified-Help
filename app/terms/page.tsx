@@ -49,7 +49,7 @@ export default function TermsPage() {
           When the app or website asks you to accept these Terms, you must do so
           through the relevant affirmative action before using the feature or
           completing the booking. If you do not agree, do not proceed with the
-          relevant transaction or submit another person's information. Any
+          relevant transaction or submit another person’s information. Any
           consent required for personal data processing, medical services, or
           a particular patient must be obtained separately where applicable;
           acceptance of these Terms does not replace that consent.
@@ -80,8 +80,8 @@ export default function TermsPage() {
           and must provide accurate and current information when creating or
           using an account. If you arrange a booking for another patient, you
           are responsible for having the authority required to provide that
-          person's contact, identity, prescription, address, and health
-          information and to make the booking on that person's behalf. A
+          person’s contact, identity, prescription, address, and health
+          information and to make the booking on that person’s behalf. A
           parent or lawful guardian must act for a child in accordance with
           applicable law and any required consent safeguards.
         </p>
@@ -98,7 +98,7 @@ export default function TermsPage() {
       </section>
 
       <section id="services">
-        <h2>4. Services provided and Testified's role</h2>
+        <h2>4. Services provided and Testified’s role</h2>
         <p>
           Testified provides a digital platform through which users can explore
           diagnostic tests, prepare direct or prescription-based bookings,
@@ -251,7 +251,7 @@ export default function TermsPage() {
           Diagnostic reports are prepared by the laboratory or authorised
           provider responsible for the relevant test. Report availability and
           delivery time may depend on the test, sample condition, processing
-          requirements, quality checks, and the laboratory's workflow. The
+          requirements, quality checks, and the laboratory’s workflow. The
           latest status displayed in the app is the current service update
           available to you. If a report appears incomplete, incorrect, or
           unavailable, contact support and identify the relevant booking.
@@ -260,7 +260,7 @@ export default function TermsPage() {
           Testified is a diagnostic booking and coordination service, not an
           emergency-care provider and not a substitute for a doctor,
           diagnostic professional, or other qualified healthcare practitioner.
-          A test result must be interpreted in the context of the patient's
+          A test result must be interpreted in the context of the patient’s
           history and clinical condition. Contact a qualified clinician for
           diagnosis, treatment, medication decisions, or interpretation of
           results. For urgent symptoms or emergencies, seek immediate medical
@@ -275,7 +275,7 @@ export default function TermsPage() {
           address, and payment information; review the booking before
           authorising it; follow the preparation and appointment instructions;
           and use the service only for lawful purposes. You must have the
-          necessary authority before submitting another person's personal or
+          necessary authority before submitting another person’s personal or
           medical information. You must treat collection agents, laboratory
           personnel, and support staff respectfully and provide a safe and
           reasonable environment for a scheduled service.
@@ -283,7 +283,7 @@ export default function TermsPage() {
         <p>
           You must not submit false prescriptions, impersonate another person,
           make fraudulent payment or refund claims, interfere with the
-          platform's security, attempt to access another user's information,
+          platform’s security, attempt to access another user’s information,
           disrupt the service, upload malicious content, harass service
           personnel, or use Testified for an unlawful or harmful purpose. We
           may investigate suspected misuse and take proportionate action
@@ -332,7 +332,7 @@ export default function TermsPage() {
           them only as needed for ordinary personal use of the service. You
           must not copy, modify, republish, sell, reverse engineer, or
           commercially exploit protected materials or software except where
-          permitted by law or with the relevant rights-holder's written
+          permitted by law or with the relevant rights-holder’s written
           permission.
         </p>
         <p>
@@ -416,8 +416,8 @@ export default function TermsPage() {
           card details. Where the Consumer Protection (E-Commerce) Rules, 2020
           apply, the designated grievance officer must acknowledge a consumer
           complaint within forty-eight hours and redress the complaint within one
-          month from receipt. The grievance officer's name, designation, and
-          contact details, together with the legal operator's required business
+          month from receipt. The grievance officer’s name, designation, and
+          contact details, together with the legal operator’s required business
           contact information, must be displayed through official Testified
           channels.
         </p>
