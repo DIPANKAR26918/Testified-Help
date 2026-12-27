@@ -415,7 +415,7 @@ export default function TermsPage() {
           issue. Do not include an OTP, UPI PIN, card PIN, password, or full
           card details. Where the Consumer Protection (E-Commerce) Rules, 2020
           apply, the designated grievance officer must acknowledge a consumer
-          complaint within forty-eight hours and seek to redress it within one
+          complaint within forty-eight hours and redress the complaint within one
           month from receipt. The grievance officer's name, designation, and
           contact details, together with the legal operator's required business
           contact information, must be displayed through official Testified
