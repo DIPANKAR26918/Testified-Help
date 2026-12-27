@@ -186,7 +186,7 @@ export default function RefundsPage() {
         <p>
           Where the Consumer Protection (E-Commerce) Rules, 2020 apply,
           the designated grievance officer must acknowledge a consumer
-          complaint within forty-eight hours and seek to redress it within one
+          complaint within forty-eight hours and redress the complaint within one
           month from receipt. Keep the support response and payment reference
           so you can follow up on the same request without sending duplicate
           claims. The grievance officer's name, designation, and contact
