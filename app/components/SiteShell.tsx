@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export function SiteShell({
@@ -14,8 +15,14 @@ export function SiteShell({
       <header className="site-header">
         <div className="shell header-inner">
           <Link className="brand" href="/" aria-label="Testified home">
-            <span className="brand__wordmark">testified</span>
-            <span className="brand__registered">HEALTHCARE</span>
+            <Image
+              src="/brand/testified-wordmark.webp"
+              alt="Testified"
+              width={424}
+              height={103}
+              priority
+              className="brand__logo"
+            />
           </Link>
 
           {isHelp ? (
@@ -72,8 +79,13 @@ export function SiteShell({
         <div className="shell footer-grid">
           <div className="footer-brand">
             <Link className="brand brand--footer" href="/">
-              <span className="brand__wordmark">testified</span>
-              <span className="brand__registered">HEALTHCARE</span>
+              <Image
+                src="/brand/testified-wordmark.webp"
+                alt="Testified"
+                width={424}
+                height={103}
+                className="brand__logo brand__logo--footer"
+              />
             </Link>
             <p>
               A clearer way to arrange diagnostic tests and follow your
