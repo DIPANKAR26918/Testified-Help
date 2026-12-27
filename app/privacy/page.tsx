@@ -29,7 +29,7 @@ export default function PrivacyPage() {
       ]}
     >
       <section id="scope">
-        <h2>1. Scope and responsibility</h2>
+        <h2>Scope and responsibility</h2>
         <p>
           This Privacy Policy applies to the Testified mobile application, the
           Testified website, and the diagnostic booking, prescription submission,
@@ -52,7 +52,7 @@ export default function PrivacyPage() {
       </section>
 
       <section id="information">
-        <h2>2. Information we collect</h2>
+        <h2>Information we collect</h2>
         <p>
           When you create or use an account, we may collect your name, phone
           number, email address, authentication identifiers, age, gender, and
@@ -93,7 +93,7 @@ export default function PrivacyPage() {
       </section>
 
       <section id="use">
-        <h2>3. How we use information</h2>
+        <h2>How we use information</h2>
         <p>
           We use account and contact information to create and maintain your
           account, authenticate you, verify account-related requests, provide
@@ -125,7 +125,7 @@ export default function PrivacyPage() {
       </section>
 
       <section id="medical">
-        <h2>4. Medical and prescription information</h2>
+        <h2>Medical and prescription information</h2>
         <p>
           Prescription images, selected tests, patient details, and diagnostic
           reports can reveal sensitive information about a person’s health.
@@ -159,7 +159,7 @@ export default function PrivacyPage() {
       </section>
 
       <section id="sharing">
-        <h2>5. When information is shared</h2>
+        <h2>When information is shared</h2>
         <p>
           We share information only where it is reasonably needed to provide
           the service, complete a transaction, protect the platform and its
@@ -185,7 +185,7 @@ export default function PrivacyPage() {
       </section>
 
       <section id="providers">
-        <h2>6. Technology providers and data transfers</h2>
+        <h2>Technology providers and data transfers</h2>
         <p>
           Testified uses third-party technology to operate parts of its
           services. Depending on the feature, this may include Supabase for
@@ -209,7 +209,7 @@ export default function PrivacyPage() {
       </section>
 
       <section id="security">
-        <h2>7. Security safeguards</h2>
+        <h2>Security safeguards</h2>
         <p>
           We use technical and organisational safeguards intended to protect
           personal and medical information against unauthorised access,
@@ -231,7 +231,7 @@ export default function PrivacyPage() {
       </section>
 
       <section id="retention">
-        <h2>8. How long we keep information</h2>
+        <h2>How long we keep information</h2>
         <p>
           We retain personal information for as long as it is reasonably
           necessary for the purposes described in this policy, including
@@ -254,7 +254,7 @@ export default function PrivacyPage() {
       </section>
 
       <section id="rights">
-        <h2>9. Your choices and rights</h2>
+        <h2>Your choices and rights</h2>
         <p>
           Subject to applicable law and any lawful retention requirement, you
           may ask us to confirm whether we hold personal information about you,
@@ -277,7 +277,7 @@ export default function PrivacyPage() {
       </section>
 
       <section id="children">
-        <h2>10. Children’s information</h2>
+        <h2>Children’s information</h2>
         <p>
           Testified is not designed for children to independently create and
           manage their own accounts. A parent or lawful guardian may use the
@@ -292,7 +292,7 @@ export default function PrivacyPage() {
       </section>
 
       <section id="website">
-        <h2>11. Website analytics and cookies</h2>
+        <h2>Website analytics and cookies</h2>
         <p>
           The website may use essential technologies that help pages load,
           remember basic preferences, protect forms, and maintain site
@@ -315,7 +315,7 @@ export default function PrivacyPage() {
       </section>
 
       <section id="complaints">
-        <h2>12. Privacy requests and complaints</h2>
+        <h2>Privacy requests and complaints</h2>
         <p>
           For a privacy question, access or correction request, deletion
           request, consent withdrawal, or complaint, open the Testified app and
@@ -340,7 +340,7 @@ export default function PrivacyPage() {
       </section>
 
       <section id="changes">
-        <h2>13. Changes to this Privacy Policy</h2>
+        <h2>Changes to this Privacy Policy</h2>
         <p>
           We may revise this policy when the app, website, service providers,
           data practices, or applicable law changes. The latest version and

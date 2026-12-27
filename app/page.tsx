@@ -89,7 +89,7 @@ export default function Home() {
               <h2>Everything starts with a clearer booking.</h2>
             </div>
             <p>
-              Whether you already know the tests you need or have a doctor's
+              Whether you already know the tests you need or have a doctor’s
               prescription, Testified guides you through the booking details
               and keeps the next steps visible.
             </p>

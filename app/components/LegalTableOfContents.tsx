@@ -40,14 +40,13 @@ export function LegalTableOfContents({ items }: { items: TocItem[] }) {
   return (
     <>
       <nav className="legal-toc__desktop" aria-label="On this page">
-        {items.map((item, index) => (
+        {items.map((item) => (
           <a
             aria-current={active === item.href ? "location" : undefined}
             className={active === item.href ? "is-active" : ""}
             href={item.href}
             key={item.href}
           >
-            <span>{String(index + 1).padStart(2, "0")}</span>
             {item.label}
           </a>
         ))}

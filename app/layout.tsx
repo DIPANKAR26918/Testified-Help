@@ -25,8 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description,
     icons: {
-      icon: "/favicon.svg",
-      shortcut: "/favicon.svg",
+      icon: "/brand/testified-app-icon.png",
+      shortcut: "/brand/testified-app-icon.png",
+      apple: "/brand/testified-app-icon.png",
     },
     openGraph: {
       type: "website",
