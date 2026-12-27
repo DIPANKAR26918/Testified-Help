@@ -1,0 +1,14 @@
+{
+  "name": "testified-static-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "node scripts/validate-static-site.mjs",
+    "test": "npm run build && node --test tests/static-site.test.mjs"
+  }
+}
