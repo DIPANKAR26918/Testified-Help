@@ -5,127 +5,501 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Testified | Easier diagnostic test bookings</title>
   <meta name="description" content="Explore how Testified helps you arrange diagnostic tests, review booking details, and follow service updates.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#2468c8">
   <link rel="icon" type="image/png" href="/brand/testified-app-icon.png">
   <link rel="apple-touch-icon" href="/brand/testified-app-icon.png">
   <link rel="stylesheet" href="/assets/css/site.css">
-  
   <script defer src="/assets/js/site.js"></script>
   <script defer src="/assets/js/help-search.js"></script>
 </head>
 <body>
   <div class="site-root">
-    
-<header class="site-header">
-  <div class="shell header-inner">
-    <a class="brand" href="/" aria-label="Testified home">
-      <img class="brand__logo" src="/brand/testified-wordmark.webp" width="424" height="103" alt="Testified">
-    </a>
-    
-    <nav class="desktop-nav" aria-label="Primary navigation">
-      <a href="/#product">The app</a><a href="/how-it-works">How it works</a><a href="/about">About us</a><a href="/help">Help &amp; support</a>
-    </nav>
-    <a class="header-action" href="/how-it-works">Explore Testified <span aria-hidden="true">→</span></a>
-    
-    <details class="mobile-nav">
-      <summary aria-label="Open navigation">Menu</summary>
-      <div class="mobile-nav__panel">
-        <a href="/#product">The app</a><a href="/how-it-works">How it works</a><a href="/about">About us</a><a href="/help">Help &amp; support</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="/" aria-label="Testified home">
+          <img class="brand__logo" src="/brand/testified-wordmark.webp" width="424" height="103" alt="Testified">
+        </a>
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="/#product">The app</a>
+          <a href="/how-it-works">How it works</a>
+          <a href="/about">About us</a>
+          <a href="/help">Help &amp; support</a>
+        </nav>
+        <a class="header-action header-action--primary" href="/booking">Booking guide <span aria-hidden="true">→</span></a>
+        <details class="mobile-nav">
+          <summary aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <span>Menu</span>
+          </summary>
+          <div class="mobile-nav__panel">
+            <a href="/#product">The app</a>
+            <a href="/how-it-works">How it works</a>
+            <a href="/about">About us</a>
+            <a href="/help">Help &amp; support</a>
+            <a href="/faq">FAQs</a>
+          </div>
+        </details>
       </div>
-    </details>
-  </div>
-</header>
+    </header>
+
     <main>
-  <section class="marketing-hero">
-    <div class="shell marketing-hero__grid">
-      <div class="marketing-hero__copy">
-        <span class="eyebrow">A CLEARER WAY TO BOOK DIAGNOSTIC TESTS</span>
-        <h1>Healthcare testing, with a simpler journey.</h1>
-        <p>Testified brings test selection, prescription-led booking, appointment details and progress updates together in one straightforward app experience.</p>
-        <div class="marketing-hero__actions">
-          <a class="button button--primary" href="/how-it-works">See how Testified works <span aria-hidden="true">→</span></a>
-          <a class="text-link" href="/about">About Testified</a>
+      <section class="marketing-hero">
+        <div class="shell marketing-hero__grid">
+          <div class="marketing-hero__copy">
+            <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Diagnostic test booking platform</span>
+            <h1>Healthcare testing, with a simpler journey.</h1>
+            <p>Testified brings test selection, prescription-led booking, appointment details, and live status updates together in one calm, straightforward mobile app experience.</p>
+            <div class="marketing-hero__actions">
+              <a class="button button--primary" href="/how-it-works">
+                See how Testified works
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+              </a>
+              <a class="button button--secondary" href="/booking">Read booking guide</a>
+            </div>
+            <ul class="hero-reassurance" aria-label="Key safeguards">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h2"/></svg>
+                <span>Direct catalogue or prescription</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>Private medical file storage</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M21 3v6h-6"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>Auto-refund before assignment</span>
+              </li>
+            </ul>
+            <p class="marketing-hero__footnote">Service availability, home collection, and appointment slots depend on your location and the tests selected.</p>
+          </div>
+
+          <div class="hero-visual">
+<div class="phone-frame" aria-label="Interactive preview of the Testified mobile app workflow">
+              <div class="phone-screen">
+                <div class="phone-notch" aria-hidden="true">
+                  <span>9:41</span>
+                  <span class="phone-island"></span>
+                  <span>5G</span>
+                </div>
+                <div class="phone-appbar">
+                  <img src="/brand/testified-wordmark.webp" width="424" height="103" alt="Testified app">
+                  <span class="phone-preview-tag">App flow</span>
+                </div>
+
+                <div class="phone-tabs" role="tablist" aria-label="Preview app flows">
+                  <button class="phone-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-direct" id="tab-direct" data-app-tab="direct">Direct</button>
+                  <button class="phone-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-rx" id="tab-rx" tabindex="-1" data-app-tab="rx">Prescription</button>
+                  <button class="phone-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-track" id="tab-track" tabindex="-1" data-app-tab="track">Track</button>
+                </div>
+
+                <div class="phone-body">
+                  <div class="phone-panel" role="tabpanel" id="panel-direct" aria-labelledby="tab-direct" data-app-panel="direct">
+                    <div class="phone-search-mock">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                      <span>Search lab tests or profiles</span>
+                    </div>
+                    <div class="phone-card phone-card--tint">
+                      <div class="phone-card__row">
+                        <strong>Compatible booking</strong>
+                        <span class="phone-badge phone-badge--blue">Up to 30 tests</span>
+                      </div>
+                      <small>Group home-collection tests together, or arrange lab visits separately.</small>
+                      <div class="phone-chip-row">
+                        <span class="phone-chip">Home collection</span>
+                        <span class="phone-chip">Lab visit</span>
+                        <span class="phone-chip">Prep notes</span>
+                      </div>
+                    </div>
+                    <div class="phone-card">
+                      <div class="phone-card__row">
+                        <div>
+                          <strong>Appointment &amp; address</strong>
+                          <small>Pick an available date, slot &amp; saved address</small>
+                        </div>
+                        <span class="phone-badge phone-badge--green">Verified</span>
+                      </div>
+                    </div>
+                    <div class="phone-card">
+                      <div class="phone-card__row">
+                        <div>
+                          <strong>Secure checkout</strong>
+                          <small>UPI, cards, netbanking &amp; enabled wallets</small>
+                        </div>
+                      </div>
+                    </div>
+                    <a class="phone-cta" href="/booking#choose-tests">Explore direct booking →</a>
+                  </div>
+
+                  <div class="phone-panel" role="tabpanel" id="panel-rx" aria-labelledby="tab-rx" data-app-panel="rx" hidden>
+                    <div class="phone-rx-box">
+                      <span class="phone-rx-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3-3 3 3"/></svg>
+                      </span>
+                      <div>
+                        <strong>Preview before upload</strong>
+                        <small>Check clarity before tapping Upload</small>
+                      </div>
+                    </div>
+                    <div class="phone-card phone-card--green">
+                      <div class="phone-card__row">
+                        <strong>Private review queue</strong>
+                        <span class="phone-badge phone-badge--green">Processing</span>
+                      </div>
+                      <small>Authorised team maps the prescribed tests into a proposed list.</small>
+                    </div>
+                    <div class="phone-card">
+                      <strong>You approve every test</strong>
+                      <small>Review mapped items, prices, and slot details before anything is booked or paid.</small>
+                    </div>
+                    <a class="phone-cta" href="/booking#prescription">Explore prescription flow →</a>
+                  </div>
+
+                  <div class="phone-panel" role="tabpanel" id="panel-track" aria-labelledby="tab-track" data-app-panel="track" hidden>
+                    <div class="phone-card phone-card--tint">
+                      <div class="phone-card__row">
+                        <strong>Order timeline</strong>
+                        <span class="phone-badge phone-badge--blue">Live status</span>
+                      </div>
+                    </div>
+                    <ol class="phone-timeline">
+                      <li class="is-done">
+                        <span class="phone-dot" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span>
+                        <div><strong>Booking confirmed</strong><small>Payment verified and slot saved</small></div>
+                      </li>
+                      <li class="is-done">
+                        <span class="phone-dot" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span>
+                        <div><strong>Agent assigned</strong><small>Verified personnel accepted booking</small></div>
+                      </li>
+                      <li class="is-current">
+                        <span class="phone-dot" aria-hidden="true"></span>
+                        <div><strong>Sample collection</strong><small>Follow on-the-way and collection updates</small></div>
+                      </li>
+                      <li class="is-upcoming">
+                        <span class="phone-dot" aria-hidden="true"></span>
+                        <div><strong>At partner lab</strong><small>Sample received and processing</small></div>
+                      </li>
+                      <li class="is-upcoming">
+                        <span class="phone-dot" aria-hidden="true"></span>
+                        <div><strong>Report ready</strong><small>Available in your booking details</small></div>
+                      </li>
+                    </ol>
+                    <a class="phone-cta" href="/booking#track">See how tracking works →</a>
+                  </div>
+                </div>
+                <div class="phone-homebar" aria-hidden="true"></div>
+              </div>
+            </div>
+            <p class="phone-caption"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Tap tabs above to preview direct booking, prescription review &amp; tracking</span></p>
+</div>
         </div>
-        <p class="marketing-hero__footnote">Service availability and appointment options depend on your location and the tests selected.</p>
+      </section>
+
+      <section class="marketing-intro" id="product">
+        <div class="shell marketing-intro__grid">
+          <div>
+            <span class="eyebrow--plain">The Testified App</span>
+            <h2>Everything starts with a clearer booking.</h2>
+          </div>
+          <div class="marketing-intro__copy">
+            <p>Whether you already know the exact lab tests you need or have a doctor’s prescription in hand, Testified organises every detail before you pay and keeps each stage visible afterwards.</p>
+            <ul class="check-inline-list">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
+                <span>Review tests, preparation notes, and total payable amount upfront</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
+                <span>Nothing is booked automatically from a prescription upload</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
+                <span>Cancel in the app before agent assignment for an automatic full refund</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="marketing-section marketing-section--soft">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow--plain">Two ways to begin</span>
+              <h2>Start with what you have.</h2>
+            </div>
+            <p>Pick the booking path that fits your situation today, and confirm the final test list only when you are ready.</p>
+          </div>
+          <div class="path-grid">
+            <a class="path-item" href="/booking#choose-tests">
+              <div class="path-item__top">
+                <span class="icon-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg>
+                </span>
+                <span class="path-pill">Direct booking</span>
+              </div>
+              <h3>Choose your tests</h3>
+              <p>Search the diagnostic catalogue, check test details and preparation instructions, and combine compatible tests in one order.</p>
+              <ul class="path-item__list">
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Select up to 30 compatible tests per booking</li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>See confirmed pricing and slots before checkout</li>
+              </ul>
+              <span class="path-item__link">Explore direct booking <span aria-hidden="true">→</span></span>
+            </a>
+
+            <a class="path-item path-item--rx" href="/booking#prescription">
+              <div class="path-item__top">
+                <span class="icon-box icon-box--green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+                </span>
+                <span class="path-pill">Doctor’s prescription</span>
+              </div>
+              <h3>Start with a prescription</h3>
+              <p>Preview and upload a clear photo of your doctor’s prescription. Our review team prepares a proposed list for your approval.</p>
+              <ul class="path-item__list">
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Stored privately — never in a public folder</li>
+                <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Approve only the tests you wish to book</li>
+              </ul>
+              <span class="path-item__link">Explore prescription booking <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="marketing-section">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow--plain">Service options</span>
+              <h2>Choose how you complete your test.</h2>
+            </div>
+            <p>Depending on the investigation and your location, Testified supports either a scheduled visit to your home or an appointment at a partner lab.</p>
+          </div>
+          <div class="service-cards">
+            <a class="service-card" href="/booking#home-collection">
+              <div class="service-card__media">
+                <img src="/images/home-collection.png" width="600" height="480" alt="Home sample collection illustration" loading="lazy">
+              </div>
+              <div class="service-card__body">
+                <span class="service-card__tag">At your address</span>
+                <h3>Home sample collection</h3>
+                <p>Add a saved or new address, choose a convenient collection slot, and follow updates as a verified agent is assigned and heads over.</p>
+                <ul class="service-card__points">
+                  <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Saved address and time-slot selection</li>
+                  <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Clear fasting and preparation guidance</li>
+                  <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Live assigned and on-the-way status</li>
+                </ul>
+                <span class="service-card__link">Read home collection guide <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+
+            <a class="service-card" href="/agents-labs#partner-labs">
+              <div class="service-card__media service-card__media--blue">
+                <img src="/images/booking-calendar.png" width="600" height="480" alt="Partner lab appointment calendar illustration" loading="lazy">
+              </div>
+              <div class="service-card__body">
+                <span class="service-card__tag service-card__tag--blue">At a diagnostic facility</span>
+                <h3>Partner lab visit</h3>
+                <p>For tests and scans that need an in-person facility visit, select an appointment window and receive confirmed partner lab instructions.</p>
+                <ul class="service-card__points">
+                  <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Matched by test capability and service area</li>
+                  <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Confirmed lab details and visit instructions</li>
+                  <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>Kept separate from home-collection orders</li>
+                </ul>
+                <span class="service-card__link">How partner labs are chosen <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="service-band">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow--plain">How it works</span>
+              <h2>A calmer, four-step booking flow.</h2>
+            </div>
+            <a class="text-link" href="/how-it-works">See the full journey <span aria-hidden="true">→</span></a>
+          </div>
+          <ol class="journey-steps">
+            <li>
+              <span class="step-badge">1</span>
+              <h3>Add your tests</h3>
+              <p>Pick compatible tests from the catalogue or share a clear photo of your prescription.</p>
+            </li>
+            <li>
+              <span class="step-badge">2</span>
+              <h3>Check every detail</h3>
+              <p>Verify the patient info, test list, service mode, prep guidance, and total payable amount.</p>
+            </li>
+            <li>
+              <span class="step-badge">3</span>
+              <h3>Pay to confirm</h3>
+              <p>Complete secure checkout. Bookings confirm only after payment verification succeeds.</p>
+            </li>
+            <li>
+              <span class="step-badge">4</span>
+              <h3>Track to report</h3>
+              <p>Follow agent assignment, sample handling, lab processing, and report availability in Bookings.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="marketing-section">
+        <div class="shell tracking-section__grid">
+          <div>
+            <span class="eyebrow--plain">Booking visibility</span>
+            <h2>Know what stage your booking has reached.</h2>
+            <p>No guessing or calling around to check on a sample. Open any order inside the app to view verified progress updates from confirmation through report availability.</p>
+            <a class="text-link" href="/booking#track">
+              How tracking works
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div class="tracking-card" aria-label="Booking progress stages">
+            <div class="tracking-card__head">
+              <strong>Order progress overview</strong>
+              <span>Order Details</span>
+            </div>
+            <div class="tracking-list">
+              <div class="is-done is-active">
+                <span class="tracking-node" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                </span>
+                <div>
+                  <strong>Booking confirmed</strong>
+                  <p>Your payment and appointment slot are verified against the saved order.</p>
+                </div>
+              </div>
+              <div class="is-active">
+                <span class="tracking-node" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                </span>
+                <div>
+                  <strong>Collection or lab visit</strong>
+                  <p>Follow assigned agent updates, on-the-way alerts, or lab check-in status.</p>
+                </div>
+              </div>
+              <div>
+                <span class="tracking-node" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+                </span>
+                <div>
+                  <strong>Report update</strong>
+                  <p>Receive status updates when lab processing completes and your report is ready.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="marketing-section marketing-section--soft">
+        <div class="shell">
+          <div class="section-heading section-heading--center">
+            <span class="eyebrow--plain">Privacy &amp; safeguards</span>
+            <h2>Designed for sensitive health bookings.</h2>
+            <p>Diagnostic records deserve careful handling. Here are the practical protections built into how Testified operates.</p>
+          </div>
+          <div class="trust-grid">
+            <div class="trust-card">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <h3>Private file storage</h3>
+              <p>Prescriptions are kept in private storage with time-limited access—never permanent public links.</p>
+            </div>
+            <div class="trust-card">
+              <span class="icon-box icon-box--green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <h3>Limited staff access</h3>
+              <p>Assigned personnel see only the details required to fulfil that specific booking.</p>
+            </div>
+            <div class="trust-card">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </span>
+              <h3>Verified checkout</h3>
+              <p>Payments run through third-party providers. We never ask for your UPI PIN, card PIN, or OTP.</p>
+            </div>
+            <div class="trust-card">
+              <span class="icon-box icon-box--green" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              </span>
+              <h3>Clear refund rules</h3>
+              <p>Eligible cancellations before agent assignment automatically initiate a full refund to the original source.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="company-band" id="company">
+        <div class="shell">
+          <div class="company-band__inner">
+            <div>
+              <span class="eyebrow--plain">About Testified</span>
+              <h2>Built to make diagnostic bookings easier to understand.</h2>
+            </div>
+            <div>
+              <p>Testified is a digital platform for arranging diagnostic bookings and coordinating updates between users, collection personnel, and partner laboratories. It does not replace professional medical advice, diagnosis, or emergency care.</p>
+              <a class="text-link" href="/about">Learn about us <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-cta">
+        <div class="shell">
+          <div class="closing-cta__card">
+            <div>
+              <span class="eyebrow">Get to know Testified</span>
+              <h2>See how the app fits your testing journey.</h2>
+              <p>Walk through every stage of direct bookings, prescription review, sample collection, and support.</p>
+            </div>
+            <div class="closing-cta__actions">
+              <a class="button button--white" href="/how-it-works">Explore how it works →</a>
+              <a class="button button--ghost-light" href="/help">Visit Help Centre</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="/" aria-label="Testified home">
+            <img class="brand__logo brand__logo--footer" src="/brand/testified-wordmark.webp" width="424" height="103" alt="Testified">
+          </a>
+          <p>A clearer way to arrange diagnostic tests and follow your booking journey.</p>
+        </div>
+        <div>
+          <h3>Discover</h3>
+          <a href="/about">About Testified</a>
+          <a href="/how-it-works">How it works</a>
+          <a href="/#product">The app</a>
+        </div>
+        <div>
+          <h3>Support</h3>
+          <a href="/help">Help centre</a>
+          <a href="/booking">Booking guide</a>
+          <a href="/agents-labs">Agents &amp; labs</a>
+          <a href="/faq">Frequently asked questions</a>
+        </div>
+        <div>
+          <h3>Legal</h3>
+          <a href="/privacy">Privacy policy</a>
+          <a href="/terms">Terms of service</a>
+          <a href="/refunds">Cancellation &amp; refunds</a>
+        </div>
       </div>
-      <div class="journey-panel" aria-label="The Testified booking journey">
-        <div class="journey-panel__top"><span>THE TESTIFIED JOURNEY</span><span>01 — 04</span></div>
-        <div class="journey-panel__headline"><strong>From request to report</strong><span>One connected booking experience</span></div>
-        <ol>
-          <li><span class="journey-panel__number">01</span><div><strong>Choose or upload</strong><p>Select tests yourself or submit a prescription.</p></div></li>
-          <li><span class="journey-panel__number">02</span><div><strong>Review your booking</strong><p>Check the test list, service option, price and slot.</p></div></li>
-          <li><span class="journey-panel__number">03</span><div><strong>Confirm securely</strong><p>Complete the payment shown in the app.</p></div></li>
-          <li><span class="journey-panel__number">04</span><div><strong>Follow progress</strong><p>See booking updates and report status in one place.</p></div></li>
-        </ol>
-        <a href="/how-it-works" class="journey-panel__link">View the full process <span aria-hidden="true">↗</span></a>
+      <div class="shell footer-bottom">
+        <span>© <span data-current-year>2026</span> Testified. All rights reserved.</span>
+        <span>Diagnostic booking coordination, made clearer.</span>
       </div>
-    </div>
-  </section>
-  <section class="marketing-intro" id="product">
-    <div class="shell marketing-intro__grid"><div><span class="eyebrow">THE TESTIFIED APP</span><h2>Everything starts with a clearer booking.</h2></div><p>Whether you already know the tests you need or have a doctor’s prescription, Testified guides you through the booking details and keeps the next steps visible.</p></div>
-  </section>
-  <section class="marketing-section marketing-section--soft">
-    <div class="shell">
-      <div class="section-heading section-heading--compact"><div><span class="eyebrow">TWO WAYS TO BEGIN</span><h2>Start with what you have.</h2></div><p>Choose the booking route that matches your situation. Review the details before confirming.</p></div>
-      <div class="path-grid">
-        <a class="path-item" href="/booking#choose-tests"><span class="path-item__number">01</span><div><h3>Choose your tests</h3><p>Search the test catalogue, review the details, and select the tests you need.</p><span class="path-item__link">Explore direct booking →</span></div></a>
-        <a class="path-item" href="/booking#prescription"><span class="path-item__number">02</span><div><h3>Start with a prescription</h3><p>Upload a prescription for review, then check the suggested test list before moving ahead.</p><span class="path-item__link">Explore prescription booking →</span></div></a>
-      </div>
-    </div>
-  </section>
-  <section class="marketing-section">
-    <div class="shell">
-      <div class="section-heading section-heading--compact"><div><span class="eyebrow">HOW IT WORKS</span><h2>A more understandable process.</h2></div><a class="text-link" href="/how-it-works">See the full journey →</a></div>
-      <ol class="journey-steps">
-        <li><span>01</span><h3>Choose or upload</h3><p>Select tests yourself or submit a prescription.</p></li>
-        <li><span>02</span><h3>Review your booking</h3><p>Check the test list, service option, price and slot.</p></li>
-        <li><span>03</span><h3>Confirm securely</h3><p>Complete the payment shown in the app.</p></li>
-        <li><span>04</span><h3>Follow progress</h3><p>See booking updates and report status in one place.</p></li>
-      </ol>
-    </div>
-  </section>
-  <section class="service-band">
-    <div class="shell service-band__grid">
-      <div><span class="eyebrow">SERVICE OPTIONS</span><h2>Choose an available way to complete your test.</h2><p>Depending on the test and your service area, a booking may support home sample collection or a visit to a partner lab.</p></div>
-      <div class="service-list">
-        <a href="/booking#home-collection"><span>01</span><div><strong>Home sample collection</strong><small>Choose an available collection address and slot.</small></div><span aria-hidden="true">→</span></a>
-        <a href="/agents-labs#partner-labs"><span>02</span><div><strong>Partner lab visit</strong><small>Review the confirmed facility and appointment details.</small></div><span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </section>
-  <section class="marketing-section tracking-section">
-    <div class="shell tracking-section__grid">
-      <div><span class="eyebrow">BOOKING VISIBILITY</span><h2>Know what stage your booking has reached.</h2><p>Follow the updates shown for your booking—from confirmation and service coordination through sample processing and report availability.</p><a class="text-link" href="/booking#track">How tracking works →</a></div>
-      <div class="tracking-list">
-        <div><span>01</span><div><strong>Booking confirmed</strong><p>Your payment and booking status are verified.</p></div></div>
-        <div><span>02</span><div><strong>Collection or lab visit</strong><p>Follow the service updates attached to your order.</p></div></div>
-        <div><span>03</span><div><strong>Report update</strong><p>Check the report status from your booking details.</p></div></div>
-      </div>
-    </div>
-  </section>
-  <section class="company-band" id="company">
-    <div class="shell company-band__inner"><div><span class="eyebrow">ABOUT TESTIFIED</span><h2>Built to make diagnostic bookings easier to understand.</h2></div><div><p>Testified is a digital platform for arranging diagnostic bookings and following service updates. It helps coordinate the process; it does not replace medical advice or emergency care.</p><a class="text-link" href="/about">Learn about us →</a></div></div>
-  </section>
-  <section class="closing-cta"><div class="shell closing-cta__inner"><div><span class="eyebrow">GET TO KNOW TESTIFIED</span><h2>See how the app fits your testing journey.</h2></div><a class="button button--primary" href="/how-it-works">Explore how it works →</a></div></section>
-</main>
-    
-<footer class="site-footer">
-  <div class="shell footer-grid">
-    <div class="footer-brand">
-      <a class="brand brand--footer" href="/" aria-label="Testified home">
-        <img class="brand__logo brand__logo--footer" src="/brand/testified-wordmark.webp" width="424" height="103" alt="Testified">
-      </a>
-      <p>A clearer way to arrange diagnostic tests and follow your booking journey.</p>
-    </div>
-    <div><h3>Discover</h3><a href="/about">About Testified</a><a href="/how-it-works">How it works</a><a href="/#product">The app</a></div>
-    <div><h3>Support</h3><a href="/help">Help centre</a><a href="/booking">Booking guide</a><a href="/agents-labs">Agents &amp; labs</a><a href="/faq">Frequently asked questions</a></div>
-    <div><h3>Legal</h3><a href="/privacy">Privacy policy</a><a href="/terms">Terms of service</a><a href="/refunds">Cancellation &amp; refunds</a></div>
-  </div>
-  <div class="shell footer-bottom">
-    <span>© <span data-current-year>2026</span> Testified. All rights reserved.</span>
-    <span>Diagnostic booking coordination, made clearer.</span>
-  </div>
-</footer>
+    </footer>
   </div>
 </body>
 </html>

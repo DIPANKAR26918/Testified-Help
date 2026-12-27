@@ -5,55 +5,87 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Confirming your account | Testified</title>
   <meta name="description" content="Completing your Testified account sign-in.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#2468c8">
   <link rel="icon" type="image/png" href="/brand/testified-app-icon.png">
   <link rel="apple-touch-icon" href="/brand/testified-app-icon.png">
   <link rel="stylesheet" href="/assets/css/site.css">
-  
   <script defer src="/assets/js/site.js"></script>
   <script defer src="/assets/js/help-search.js"></script>
 </head>
 <body>
   <div class="site-root">
-    
-<header class="site-header">
-  <div class="shell header-inner">
-    <a class="brand" href="/" aria-label="Testified home">
-      <img class="brand__logo" src="/brand/testified-wordmark.webp" width="424" height="103" alt="Testified">
-    </a>
-    
-    <nav class="desktop-nav" aria-label="Primary navigation">
-      <a href="/#product">The app</a><a href="/how-it-works">How it works</a><a href="/about">About us</a><a href="/help">Help &amp; support</a>
-    </nav>
-    <a class="header-action" href="/how-it-works">Explore Testified <span aria-hidden="true">→</span></a>
-    
-    <details class="mobile-nav">
-      <summary aria-label="Open navigation">Menu</summary>
-      <div class="mobile-nav__panel">
-        <a href="/#product">The app</a><a href="/how-it-works">How it works</a><a href="/about">About us</a><a href="/help">Help &amp; support</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="/" aria-label="Testified home">
+          <img class="brand__logo" src="/brand/testified-wordmark.webp" width="424" height="103" alt="Testified">
+        </a>
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="/#product">The app</a>
+          <a href="/how-it-works">How it works</a>
+          <a href="/about">About us</a>
+          <a href="/help">Help &amp; support</a>
+        </nav>
+        <a class="header-action header-action--primary" href="/booking">Booking guide <span aria-hidden="true">→</span></a>
+        <details class="mobile-nav">
+          <summary aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <span>Menu</span>
+          </summary>
+          <div class="mobile-nav__panel">
+            <a href="/#product">The app</a>
+            <a href="/how-it-works">How it works</a>
+            <a href="/about">About us</a>
+            <a href="/help">Help &amp; support</a>
+            <a href="/faq">FAQs</a>
+          </div>
+        </details>
       </div>
-    </details>
-  </div>
-</header>
-    <main class="auth-page"><section class="shell auth-card"><span class="kicker">Account access</span><h1>Completing sign-in</h1><p id="callback-status" role="status">Please wait while your account is verified.</p></section></main><script src="/assets/js/supabase-config.js"></script><script type="module" src="/assets/js/auth.js"></script>
-    
-<footer class="site-footer">
-  <div class="shell footer-grid">
-    <div class="footer-brand">
-      <a class="brand brand--footer" href="/" aria-label="Testified home">
-        <img class="brand__logo brand__logo--footer" src="/brand/testified-wordmark.webp" width="424" height="103" alt="Testified">
-      </a>
-      <p>A clearer way to arrange diagnostic tests and follow your booking journey.</p>
-    </div>
-    <div><h3>Discover</h3><a href="/about">About Testified</a><a href="/how-it-works">How it works</a><a href="/#product">The app</a></div>
-    <div><h3>Support</h3><a href="/help">Help centre</a><a href="/booking">Booking guide</a><a href="/agents-labs">Agents &amp; labs</a><a href="/faq">Frequently asked questions</a></div>
-    <div><h3>Legal</h3><a href="/privacy">Privacy policy</a><a href="/terms">Terms of service</a><a href="/refunds">Cancellation &amp; refunds</a></div>
-  </div>
-  <div class="shell footer-bottom">
-    <span>© <span data-current-year>2026</span> Testified. All rights reserved.</span>
-    <span>Diagnostic booking coordination, made clearer.</span>
-  </div>
-</footer>
+    </header>
+
+    <main class="auth-page">
+      <section class="auth-card">
+        <span class="kicker"><span class="eyebrow__dot" aria-hidden="true"></span>Account access</span>
+        <h1>Completing sign-in</h1>
+        <p id="callback-status" role="status">Please wait while your account is verified.</p>
+        <a class="button button--secondary" href="/">Return to Testified</a>
+      </section>
+    </main>
+    <script src="/assets/js/supabase-config.js"></script>
+    <script type="module" src="/assets/js/auth.js"></script>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="/" aria-label="Testified home">
+            <img class="brand__logo brand__logo--footer" src="/brand/testified-wordmark.webp" width="424" height="103" alt="Testified">
+          </a>
+          <p>A clearer way to arrange diagnostic tests and follow your booking journey.</p>
+        </div>
+        <div>
+          <h3>Discover</h3>
+          <a href="/about">About Testified</a>
+          <a href="/how-it-works">How it works</a>
+          <a href="/#product">The app</a>
+        </div>
+        <div>
+          <h3>Support</h3>
+          <a href="/help">Help centre</a>
+          <a href="/booking">Booking guide</a>
+          <a href="/agents-labs">Agents &amp; labs</a>
+          <a href="/faq">Frequently asked questions</a>
+        </div>
+        <div>
+          <h3>Legal</h3>
+          <a href="/privacy">Privacy policy</a>
+          <a href="/terms">Terms of service</a>
+          <a href="/refunds">Cancellation &amp; refunds</a>
+        </div>
+      </div>
+      <div class="shell footer-bottom">
+        <span>© <span data-current-year>2026</span> Testified. All rights reserved.</span>
+        <span>Diagnostic booking coordination, made clearer.</span>
+      </div>
+    </footer>
   </div>
 </body>
 </html>
