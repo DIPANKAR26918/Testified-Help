@@ -17,7 +17,7 @@
   --red: #ad3b31;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto !important; }
 body { color: var(--ink); background: #fff; }
 .shell { width: min(1160px, calc(100% - 56px)); }
 
@@ -28,24 +28,18 @@ body { color: var(--ink); background: #fff; }
 .header-inner { min-height: 72px; gap: 34px; }
 .brand {
   display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
+  align-items: center;
   color: var(--navy);
 }
-.brand__wordmark {
-  font-size: 23px;
-  font-weight: 700;
-  letter-spacing: -.065em;
-  line-height: 1;
+.brand__logo {
+  display: block;
+  width: 154px;
+  height: auto;
+  object-fit: contain;
 }
-.brand__registered {
-  margin-top: 4px;
-  color: #738195;
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: .19em;
-  line-height: 1;
+.brand__logo--footer {
+  width: 144px;
+  filter: brightness(0) invert(1);
 }
 .desktop-nav { gap: 31px; }
 .desktop-nav a { color: #43556b; font-size: 13px; font-weight: 600; }
@@ -594,3 +588,7 @@ body { color: var(--ink); background: #fff; }
   .legal-content p { font-size: 13px; line-height: 1.85; }
   .legal-toc__mobile { border-inline: 0; }
 }
+
+
+/* Route and in-page navigation must jump immediately, never animate scrolling. */
+html { scroll-behavior: auto !important; }
