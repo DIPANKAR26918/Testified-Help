@@ -34,11 +34,7 @@ export function LegalDocumentLayout({
                 <span className="eyebrow">LEGAL INFORMATION</span>
                 <h1>{title}</h1>
                 <p>{description}</p>
-              </div>
-              <div className="legal-meta">
-                <span>TESTIFIED · OFFICIAL DOCUMENT</span>
-                <strong>{note}</strong>
-                <small>For the most accurate version, refer to this page.</small>
+                <p className="legal-effective-date">{note}</p>
               </div>
             </div>
           </div>
@@ -51,28 +47,17 @@ export function LegalDocumentLayout({
               <LegalTableOfContents items={toc} />
               <div className="legal-sidebar__help">
                 <strong>Questions about this policy?</strong>
-                <p>Contact Testified through the support options in the app.</p>
-                <Link href="/faq#support">Visit Help &amp; Support <span aria-hidden="true">→</span></Link>
+                <p>
+                  Open the Testified app and use Profile → Help &amp; Support
+                  to contact the support team.
+                </p>
+                <Link href="/help">
+                  Visit Help &amp; Support <span aria-hidden="true">→</span>
+                </Link>
               </div>
             </aside>
 
-            <article className="legal-content">
-              <div className="legal-content__intro">
-                <span>PLEASE READ CAREFULLY</span>
-                <p>
-                  This document sets out important information about the relevant
-                  Testified policy. The section headings are provided to help
-                  you navigate the document; please read the full provisions.
-                </p>
-              </div>
-              {children}
-              <div className="legal-content__end">
-                <span>END OF DOCUMENT</span>
-                <Link href="#top">
-                  Back to top ↑
-                </Link>
-              </div>
-            </article>
+            <article className="legal-content">{children}</article>
           </div>
         </section>
       </main>
