@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Help &amp; Support | Testified</title>
   <meta name="description" content="Find practical information about Testified bookings, prescriptions, collection, payments and reports.">
-  <meta name="theme-color" content="#2468c8">
+  <meta name="theme-color" content="#142b45">
   <link rel="icon" type="image/png" href="/brand/testified-app-icon.png">
   <link rel="apple-touch-icon" href="/brand/testified-app-icon.png">
   <link rel="stylesheet" href="/assets/css/site.css">
@@ -25,7 +25,7 @@
           <a href="/agents-labs">Agents &amp; labs</a>
           <a href="/faq">FAQs</a>
         </nav>
-        <a class="header-action" href="/">Visit Testified <span aria-hidden="true">↗</span></a>
+        <a class="header-action" href="/">Visit Testified</a>
         <details class="mobile-nav">
           <summary aria-label="Open navigation">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -42,12 +42,12 @@
       </div>
     </header>
 
-    <main class="help-home">
-      <section class="help-home__hero">
-        <div class="shell help-home__hero-inner">
-          <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Testified support</span>
+    <main>
+      <section class="help-hero">
+        <div class="shell">
+          <span class="section-label">Testified support</span>
           <h1>How can we help?</h1>
-          <p>Find practical guidance about diagnostic bookings, prescriptions, sample collection, payments, refunds, and reports.</p>
+          <p class="help-hero__lead">Practical guidance on bookings, prescriptions, sample collection, payments, refunds, and diagnostic reports.</p>
           <div class="help-search">
             <label for="help-search-input" class="sr-only">Search Testified guides</label>
             <div class="help-search__field">
@@ -59,73 +59,58 @@
             </div>
             <div class="help-search__results" id="help-search-results" aria-live="polite" hidden></div>
           </div>
-          <div class="search-chips" aria-label="Popular topics">
-            <button class="search-chip" type="button" data-search-chip="prescription">Prescription</button>
-            <button class="search-chip" type="button" data-search-chip="home collection">Home collection</button>
-            <button class="search-chip" type="button" data-search-chip="payment">Payment</button>
-            <button class="search-chip" type="button" data-search-chip="refund">Refunds</button>
-            <button class="search-chip" type="button" data-search-chip="report">Reports</button>
+          <div class="quick-topics" aria-label="Common topics">
+            <span>Common topics:</span>
+            <button type="button" data-search-chip="prescription">Prescription</button>
+            <button type="button" data-search-chip="home collection">Home collection</button>
+            <button type="button" data-search-chip="payment">Payment</button>
+            <button type="button" data-search-chip="refund">Refunds</button>
+            <button type="button" data-search-chip="report">Reports</button>
           </div>
         </div>
       </section>
 
-      <section class="marketing-section">
+      <section class="band">
         <div class="shell">
-          <div class="section-heading">
+          <div class="band-header">
             <div>
-              <span class="eyebrow--plain">Help topics</span>
+              <span class="section-label">Help topics</span>
               <h2>Browse by subject.</h2>
             </div>
           </div>
-          <div class="help-topic-list">
+          <div class="topic-index">
             <a href="/booking">
-              <span class="icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/></svg>
-              </span>
-              <div>
-                <strong>Booking a test</strong>
-                <p>Choosing tests, checking details, and confirming a diagnostic booking.</p>
-              </div>
-              <span class="help-topic-arrow" aria-hidden="true">→</span>
+              <span class="topic-index__num">01</span>
+              <strong>Booking a test</strong>
+              <p>Choosing tests, checking preparation notes and pricing, and confirming a diagnostic booking.</p>
+              <span class="topic-index__arrow" aria-hidden="true">→</span>
             </a>
             <a href="/booking#prescription">
-              <span class="icon-box icon-box--green" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
-              </span>
-              <div>
-                <strong>Prescription booking</strong>
-                <p>Previewing, uploading a prescription, and reviewing suggested tests.</p>
-              </div>
-              <span class="help-topic-arrow" aria-hidden="true">→</span>
+              <span class="topic-index__num">02</span>
+              <strong>Prescription booking</strong>
+              <p>Previewing and uploading a prescription, then reviewing and approving the mapped test list.</p>
+              <span class="topic-index__arrow" aria-hidden="true">→</span>
             </a>
             <a href="/agents-labs">
-              <span class="icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
-              </span>
-              <div>
-                <strong>Collection and lab visits</strong>
-                <p>Understanding service options, verified agents, and partner labs.</p>
-              </div>
-              <span class="help-topic-arrow" aria-hidden="true">→</span>
+              <span class="topic-index__num">03</span>
+              <strong>Collection and lab visits</strong>
+              <p>How verified collection agents are assigned and how partner laboratories are matched.</p>
+              <span class="topic-index__arrow" aria-hidden="true">→</span>
             </a>
             <a href="/refunds">
-              <span class="icon-box icon-box--green" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-              </span>
-              <div>
-                <strong>Payments and refunds</strong>
-                <p>Payment confirmation, cancellations, and refund guidance.</p>
-              </div>
-              <span class="help-topic-arrow" aria-hidden="true">→</span>
+              <span class="topic-index__num">04</span>
+              <strong>Payments and refunds</strong>
+              <p>Payment verification, pending or duplicate transactions, cancellations, and refund guidance.</p>
+              <span class="topic-index__arrow" aria-hidden="true">→</span>
             </a>
           </div>
 
-          <div class="help-home__footer">
+          <div class="support-strip">
             <div>
               <h2>Need an answer about a specific booking?</h2>
-              <p>Open Testified and navigate to <strong>Profile → Help &amp; Support</strong>.</p>
+              <p>Open the Testified app and go to <strong>Profile → Help &amp; Support</strong>.</p>
             </div>
-            <a href="/faq#support" class="button button--primary">Support information →</a>
+            <a href="/faq#support" class="button button--primary">Support information</a>
           </div>
         </div>
       </section>
@@ -137,7 +122,7 @@
           <a class="brand brand--footer" href="/" aria-label="Testified home">
             <img class="brand__logo brand__logo--footer" src="/brand/testified-wordmark.webp" width="424" height="103" alt="Testified">
           </a>
-          <p>A clearer way to arrange diagnostic tests and follow your booking journey.</p>
+          <p>Diagnostic booking coordination for home sample collection and partner lab visits.</p>
         </div>
         <div>
           <h3>Discover</h3>
@@ -161,7 +146,7 @@
       </div>
       <div class="shell footer-bottom">
         <span>© <span data-current-year>2026</span> Testified. All rights reserved.</span>
-        <span>Diagnostic booking coordination, made clearer.</span>
+        <span>Diagnostic booking coordination platform.</span>
       </div>
     </footer>
   </div>

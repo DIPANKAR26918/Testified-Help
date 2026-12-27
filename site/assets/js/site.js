@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     element.textContent = String(new Date().getFullYear());
   });
 
-  // Sticky header elevation on scroll
+  // Subtle header divider reinforcement after scrolling
   const header = document.querySelector(".site-header");
   if (header) {
     const syncHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
@@ -49,33 +49,33 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Homepage interactive mobile app preview tabs
-  const appTabs = Array.from(document.querySelectorAll("[data-app-tab]"));
-  const appPanels = Array.from(document.querySelectorAll("[data-app-panel]"));
-  if (appTabs.length && appPanels.length) {
+  // Homepage interactive booking ledger tabs
+  const ledgerTabs = Array.from(document.querySelectorAll("[data-ledger-tab]"));
+  const ledgerPanels = Array.from(document.querySelectorAll("[data-ledger-panel]"));
+  if (ledgerTabs.length && ledgerPanels.length) {
     const selectTab = (targetName) => {
-      appTabs.forEach((tab) => {
-        const active = tab.getAttribute("data-app-tab") === targetName;
+      ledgerTabs.forEach((tab) => {
+        const active = tab.getAttribute("data-ledger-tab") === targetName;
         tab.classList.toggle("is-active", active);
         tab.setAttribute("aria-selected", active ? "true" : "false");
         tab.tabIndex = active ? 0 : -1;
       });
-      appPanels.forEach((panel) => {
-        const match = panel.getAttribute("data-app-panel") === targetName;
+      ledgerPanels.forEach((panel) => {
+        const match = panel.getAttribute("data-ledger-panel") === targetName;
         panel.hidden = !match;
       });
     };
 
-    appTabs.forEach((tab, index) => {
+    ledgerTabs.forEach((tab, index) => {
       tab.addEventListener("click", () => {
-        selectTab(tab.getAttribute("data-app-tab"));
+        selectTab(tab.getAttribute("data-ledger-tab"));
       });
       tab.addEventListener("keydown", (event) => {
         if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
         event.preventDefault();
         const dir = event.key === "ArrowRight" ? 1 : -1;
-        const nextTab = appTabs[(index + dir + appTabs.length) % appTabs.length];
-        selectTab(nextTab.getAttribute("data-app-tab"));
+        const nextTab = ledgerTabs[(index + dir + ledgerTabs.length) % ledgerTabs.length];
+        selectTab(nextTab.getAttribute("data-ledger-tab"));
         nextTab.focus();
       });
     });
@@ -139,7 +139,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const firstSection = sections[0];
     if (firstSection) activate(firstSection.id);
 
-    // Close mobile legal TOC after choosing a section
     document.querySelectorAll(".legal-toc__mobile nav a").forEach((link) => {
       link.addEventListener("click", () => {
         const details = link.closest("details");
