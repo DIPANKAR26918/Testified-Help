@@ -133,3 +133,30 @@ test("the Testified sign-in page accepts email and password credentials", async 
   assert.match(html, /name="password"/i);
   assert.match(html, /name="return_to"[^>]*value="\/booking"/i);
 });
+
+test("the actual Testified app logo is used across the site", async () => {
+  const { html } = await render("/");
+  assert.match(html, /\/brand\/testified-wordmark\.webp/);
+  assert.doesNotMatch(html, /brand__wordmark/);
+
+  const legal = await render("/privacy");
+  assert.match(legal.html, /\/brand\/testified-wordmark\.webp/);
+});
+
+test("legal policy pages use unnumbered headings and paragraph-only content", async () => {
+  for (const path of ["/privacy", "/terms", "/refunds"]) {
+    const { html } = await render(path);
+    assert.doesNotMatch(html, /<h2[^>]*>\s*\d+[.)]/);
+    assert.doesNotMatch(html, /class="section-number"|<ul\b|<ol\b|definition-grid|class="callout/);
+    assert.match(html, /<h2>/);
+    assert.match(html, /<p>/);
+    assert.doesNotMatch(html, /<span>0[1-9]<\/span>/);
+  }
+});
+
+test("website route and anchor navigation does not use smooth scrolling", async () => {
+  const { html } = await render("/");
+  assert.doesNotMatch(html, /scroll-behavior:\s*smooth/i);
+  assert.doesNotMatch(html, /scrollIntoView\s*\(/i);
+  assert.doesNotMatch(html, /scrollTo\s*\(/i);
+});
