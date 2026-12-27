@@ -39,10 +39,10 @@ Add the deployed callback URL to Supabase Authentication â†’ URL Configuration â
 https://YOUR-SITE-DOMAIN/auth/callback
 ```
 
-The static callback page exchanges the email confirmation code in the browser and restores the session using the Supabase JavaScript client.
+The static callback page exchanges the email confirmation code in the browser and restores the session using the Supabase JavaScript client. The website also keeps the previous Microsoft Clarity analytics project ID and regenerates Open Graph, Twitter-card, and canonical page metadata at build time.
 
 ## Netlify deployment
 
 Connect this GitHub repository to Netlify. Netlify reads `netlify.toml`, runs `node scripts/build.mjs`, and publishes the `site` directory. No Next.js adapter, npm install, React runtime, or server function is required for the public website.
 
-If the Supabase environment variables are not set, the informational website still deploys; the sign-in page explains that account access is not configured.
+Set `SITE_URL` to the canonical production domain when using a custom domain. Netlify's `URL` value is used automatically otherwise; deploy-preview builds use `DEPLOY_PRIME_URL`. The build generates Open Graph/Twitter metadata, canonical links, `sitemap.xml`, and the sitemap entry in `robots.txt` from that origin. If the Supabase environment variables are not set, the informational website still deploys; the sign-in page explains that account access is not configured.
