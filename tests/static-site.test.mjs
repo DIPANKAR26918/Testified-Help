@@ -73,6 +73,8 @@ test("legal documents retain paragraph-only presentation and live section naviga
     assert.match(html, /<h2>/);
     assert.match(html, /<p>/);
     assert.match(html, /class="legal-toc__current"/);
+    assert.match(html, /Questions about this policy\?/);
+    assert.match(html, /Visit Help &amp; Support/);
     assert.doesNotMatch(html, /<h2[^>]*>\s*\d+[.)]/);
     assert.doesNotMatch(html, /<ul\b|<ol\b|definition-grid|class="callout|section-number/);
     assert.doesNotMatch(html, /className=|\{\s*["']/);
