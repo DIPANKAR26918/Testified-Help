@@ -2064,6 +2064,13 @@ h4 {
   color: var(--blue-dark);
   font-weight: 500;
   border-bottom: 1px solid var(--blue);
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.legal-content p a:hover,
+.legal-content p a:focus-visible {
+  color: var(--navy);
+  border-bottom-color: var(--navy);
 }
 
 /* Auth & 404 Pages
