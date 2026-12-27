@@ -96,7 +96,7 @@ test("legal pages use a plain heading-and-paragraph document layout", async () =
 
 test("privacy policy explains medical data, service providers, rights and support", async () => {
   const { html } = await render("/privacy");
-  assert.match(html, /Prescription images, selected tests, patient details/);
+  assert.match(html, /Prescription images, selected tests, the patient details/);
   assert.match(html, /assigned collection agent/);
   assert.match(html, /Razorpay/);
   assert.match(html, /Supabase/);
