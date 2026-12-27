@@ -71,7 +71,7 @@ export default function RefundsPage() {
         <p>
           After an accepted eligible cancellation, the refund is routed through
           the payment provider to the original payment method or source, in
-          accordance with the provider's processing rules. The app may show a
+          accordance with the provider’s processing rules. The app may show a
           cancellation or refund status as the payment process progresses.
           Initiating a refund does not mean that the credit will appear in
           your bank or payment application immediately.
@@ -79,7 +79,7 @@ export default function RefundsPage() {
         <p>
           The time required for the amount to appear in your account depends
           on the payment method, payment network, payment provider, and
-          receiving bank. Testified cannot control the bank's posting time.
+          receiving bank. Testified cannot control the bank’s posting time.
           If the expected credit does not appear, contact Help &amp; Support
           with the booking ID and payment reference so the transaction can be
           checked. A refund cannot exceed the amount actually captured for
@@ -176,7 +176,7 @@ export default function RefundsPage() {
         <p>
           For a refund request that is not generated automatically by an
           accepted in-app cancellation before agent assignment, use the
-          Testified app's <strong>Profile → Help &amp; Support</strong> option
+          Testified app’s <strong>Profile → Help &amp; Support</strong> option
           and send an email to the support address shown there. This is the
           support route for exceptional refund requests, payment disputes,
           duplicate charges, and service-related concerns. Sending an email
@@ -189,7 +189,7 @@ export default function RefundsPage() {
           complaint within forty-eight hours and redress the complaint within one
           month from receipt. Keep the support response and payment reference
           so you can follow up on the same request without sending duplicate
-          claims. The grievance officer's name, designation, and contact
+          claims. The grievance officer’s name, designation, and contact
           details must be made clearly available through official Testified
           channels.
         </p>
@@ -201,13 +201,13 @@ export default function RefundsPage() {
           This policy does not take away any right or remedy available to a
           consumer under applicable Indian law. Where a service is deficient,
           misrepresented, not supplied as agreed, or otherwise gives rise to
-          a legal remedy, the user's rights will be assessed under the law
+          a legal remedy, the user’s rights will be assessed under the law
           that applies to the transaction. Nothing in this policy permits
           Testified or a service provider to exclude a refund, replacement,
           compensation, or other remedy that cannot lawfully be excluded.
         </p>
         <p>
-          The policy may be updated when the app's cancellation or payment
+          The policy may be updated when the app’s cancellation or payment
           flow, service arrangements, payment-provider process, or applicable
           law changes. The current version and effective date will be
           published on this page. Please review this page when you place a
