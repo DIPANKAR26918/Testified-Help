@@ -34,7 +34,7 @@ export default function TermsPage() {
       ]}
     >
       <section id="agreement">
-        <h2>1. Agreement and scope</h2>
+        <h2>Agreement and scope</h2>
         <p>
           These Terms of Service (“Terms”) apply when you access or use the
           Testified website, mobile application, account features, diagnostic
@@ -57,7 +57,7 @@ export default function TermsPage() {
       </section>
 
       <section id="definitions">
-        <h2>2. Meaning of key terms</h2>
+        <h2>Meaning of key terms</h2>
         <p>
           “User” or “you” means the person accessing the app or website or
           arranging a booking. “Patient” means the person for whom a diagnostic
@@ -74,7 +74,7 @@ export default function TermsPage() {
       </section>
 
       <section id="eligibility">
-        <h2>3. Eligibility and user accounts</h2>
+        <h2>Eligibility and user accounts</h2>
         <p>
           You must be legally capable of entering into the relevant transaction
           and must provide accurate and current information when creating or
@@ -98,7 +98,7 @@ export default function TermsPage() {
       </section>
 
       <section id="services">
-        <h2>4. Services provided and Testified’s role</h2>
+        <h2>Services provided and Testified’s role</h2>
         <p>
           Testified provides a digital platform through which users can explore
           diagnostic tests, prepare direct or prescription-based bookings,
@@ -124,7 +124,7 @@ export default function TermsPage() {
       </section>
 
       <section id="bookings">
-        <h2>5. Bookings and confirmation</h2>
+        <h2>Bookings and confirmation</h2>
         <p>
           Before submitting a booking, you must review the patient details,
           selected tests, service mode, collection or laboratory location,
@@ -146,7 +146,7 @@ export default function TermsPage() {
       </section>
 
       <section id="prescriptions">
-        <h2>6. Prescriptions and test mapping</h2>
+        <h2>Prescriptions and test mapping</h2>
         <p>
           You may submit a prescription to help Testified prepare or review a
           proposed list of diagnostic tests. Prescription review and test
@@ -169,7 +169,7 @@ export default function TermsPage() {
       </section>
 
       <section id="fulfilment">
-        <h2>7. Home collection and partner laboratory services</h2>
+        <h2>Home collection and partner laboratory services</h2>
         <p>
           Home collection and laboratory visits depend on the selected tests,
           service area, partner capability, appointment capacity, and
@@ -195,7 +195,7 @@ export default function TermsPage() {
       </section>
 
       <section id="payments">
-        <h2>8. Prices, fees, and payments</h2>
+        <h2>Prices, fees, and payments</h2>
         <p>
           The amount payable for a booking is the amount displayed for your
           selected tests, service mode, and appointment at checkout, together
@@ -218,7 +218,7 @@ export default function TermsPage() {
       </section>
 
       <section id="cancellations">
-        <h2>9. Cancellations and refunds</h2>
+        <h2>Cancellations and refunds</h2>
         <p>
           The app currently permits a user to cancel a confirmed test booking
           through the in-app cancellation control only before a collection
@@ -246,7 +246,7 @@ export default function TermsPage() {
       </section>
 
       <section id="reports">
-        <h2>10. Diagnostic reports and medical limitations</h2>
+        <h2>Diagnostic reports and medical limitations</h2>
         <p>
           Diagnostic reports are prepared by the laboratory or authorised
           provider responsible for the relevant test. Report availability and
@@ -269,7 +269,7 @@ export default function TermsPage() {
       </section>
 
       <section id="responsibilities">
-        <h2>11. Your responsibilities and prohibited use</h2>
+        <h2>Your responsibilities and prohibited use</h2>
         <p>
           You must provide accurate identity, patient, contact, prescription,
           address, and payment information; review the booking before
@@ -293,7 +293,7 @@ export default function TermsPage() {
       </section>
 
       <section id="privacy">
-        <h2>12. Privacy and personal information</h2>
+        <h2>Privacy and personal information</h2>
         <p>
           Testified handles account, patient, prescription, booking, address,
           payment, device, and support information in accordance with the
@@ -307,7 +307,7 @@ export default function TermsPage() {
       </section>
 
       <section id="providers">
-        <h2>13. Third-party providers and services</h2>
+        <h2>Third-party providers and services</h2>
         <p>
           The app and website may rely on third-party services for
           authentication, hosting, database and file storage, payment
@@ -323,7 +323,7 @@ export default function TermsPage() {
       </section>
 
       <section id="property">
-        <h2>14. Intellectual property</h2>
+        <h2>Intellectual property</h2>
         <p>
           Unless a page or feature states otherwise, the Testified name,
           branding, website and app design, software, text, illustrations,
@@ -346,7 +346,7 @@ export default function TermsPage() {
       </section>
 
       <section id="availability">
-        <h2>15. Availability, maintenance, and service changes</h2>
+        <h2>Availability, maintenance, and service changes</h2>
         <p>
           We work to keep the app and website available, but uninterrupted
           access cannot be guaranteed. Access may be affected by network
@@ -361,7 +361,7 @@ export default function TermsPage() {
       </section>
 
       <section id="termination">
-        <h2>16. Account restriction and termination</h2>
+        <h2>Account restriction and termination</h2>
         <p>
           We may temporarily restrict or suspend access where reasonably
           necessary to investigate suspected fraud, protect an account or
@@ -384,7 +384,7 @@ export default function TermsPage() {
       </section>
 
       <section id="liability">
-        <h2>17. Liability and non-excludable rights</h2>
+        <h2>Liability and non-excludable rights</h2>
         <p>
           To the extent permitted by applicable law, Testified is not
           responsible for a delay or failure caused by inaccurate information
@@ -406,7 +406,7 @@ export default function TermsPage() {
       </section>
 
       <section id="grievance">
-        <h2>18. Complaints, governing law, and updates</h2>
+        <h2>Complaints, governing law, and updates</h2>
         <p>
           For booking, payment, service, or account concerns, open
           <strong>Profile → Help &amp; Support</strong> in the Testified app and
