@@ -22,7 +22,7 @@ export default function PrivacyPage() {
         { href: "#security", label: "Security safeguards" },
         { href: "#retention", label: "Data retention" },
         { href: "#rights", label: "Your choices and rights" },
-        { href: "#children", label: "Children's information" },
+        { href: "#children", label: "Children’s information" },
         { href: "#website", label: "Website analytics and cookies" },
         { href: "#complaints", label: "Privacy requests and complaints" },
         { href: "#changes", label: "Changes to this policy" },
@@ -128,13 +128,13 @@ export default function PrivacyPage() {
         <h2>4. Medical and prescription information</h2>
         <p>
           Prescription images, selected tests, patient details, and diagnostic
-          reports can reveal sensitive information about a person's health.
+          reports can reveal sensitive information about a person’s health.
           We handle this information for the purpose of carrying out the
           requested diagnostic service, supporting the booking, providing
           access to the relevant report, resolving a service issue, and meeting
-          applicable legal obligations. You should submit another person's
+          applicable legal obligations. You should submit another person’s
           prescription or health information only where you are authorised to
-          do so on that person's behalf.
+          do so on that person’s behalf.
         </p>
         <p>
           Access to medical information is intended to be limited to the user
@@ -203,7 +203,7 @@ export default function PrivacyPage() {
           locations outside the state or country where you use Testified. Where
           information is stored, accessed, or processed across borders, we will
           apply the transfer restrictions and safeguards required by applicable
-          law. You can review the relevant provider's privacy information for
+          law. You can review the relevant provider’s privacy information for
           further details about its own processing practices.
         </p>
       </section>
@@ -277,15 +277,15 @@ export default function PrivacyPage() {
       </section>
 
       <section id="children">
-        <h2>10. Children's information</h2>
+        <h2>10. Children’s information</h2>
         <p>
           Testified is not designed for children to independently create and
           manage their own accounts. A parent or lawful guardian may use the
           service to arrange a diagnostic booking for a child where permitted
-          by law and must have the authority to provide the child's information
+          by law and must have the authority to provide the child’s information
           and any required consent. We may ask for information needed to
           establish that authority or to complete the requested service. We
-          will handle children's information in accordance with the
+          will handle children’s information in accordance with the
           protections and consent requirements that apply to the relevant
           service and jurisdiction.
         </p>
@@ -330,8 +330,8 @@ export default function PrivacyPage() {
           Where the Consumer Protection (E-Commerce) Rules, 2020 apply,
           the designated grievance officer must acknowledge a consumer
           complaint within forty-eight hours and redress the complaint within one
-          month from receipt. The grievance officer's name, designation, and
-          contact details, together with the legal operator's required business
+          month from receipt. The grievance officer’s name, designation, and
+          contact details, together with the legal operator’s required business
           contact information, must be kept clearly available through official
           Testified channels. Nothing in this policy limits a right to contact
           a competent regulator or use a remedy available under applicable
