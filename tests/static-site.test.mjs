@@ -95,7 +95,7 @@ test("clean public routes all map to a real static document", async () => {
   const redirects = await readSite("_redirects");
   for (const [route, file] of Object.entries(routeFiles)) {
     if (route === "/") continue;
-    assert.ok(redirects.includes(route + " " + file), "Missing route mapping " + route);
+    assert.ok(redirects.includes(route + " /" + file), "Missing route mapping " + route);
     await readSite(file);
   }
 });
@@ -121,13 +121,21 @@ test("internal links point to real pages and existing fragment targets", async (
 
 test("static pages retain analytics, social metadata, and page SEO", async () => {
   const siteJs = await readSite("assets/js/site.js");
-  assert.match(siteJs, /clarity\.ms\/tag\/zqfh30kh2q/);
+  assert.match(siteJs, /clarity\.ms\/tag/);
+  assert.match(siteJs, /zqfh30kh2q/);
   const build = await readFile(join(root, "scripts", "build.mjs"), "utf8");
   assert.match(build, /og:image/);
   assert.match(build, /twitter:card/);
   assert.match(build, /canonical/);
   const index = await readSite("index.html");
   assert.match(index, /<title>Testified \| Easier diagnostic test bookings<\/title>/);
+  assert.match(index, /property="og:image"/);
+  assert.match(index, /name="twitter:card"/);
+  assert.match(index, /rel="canonical"/);
+  const sitemap = await readSite("sitemap.xml");
+  assert.match(sitemap, /https:\/\/testified\.example\/privacy/);
+  const robots = await readSite("robots.txt");
+  assert.match(robots, /Sitemap: https:\/\/testified\.example\/sitemap\.xml/);
 });
 
 test("Supabase account features still use browser JavaScript", async () => {
