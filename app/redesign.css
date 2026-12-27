@@ -565,3 +565,32 @@ body { color: var(--ink); background: #fff; }
   .legal-content section { break-inside: avoid; }
   .legal-content p, .legal-content li { color: #111 !important; }
 }
+
+
+/* Plain legal documents: remove decorative cards and keep a readable text flow. */
+.legal-hero { background: #fff; }
+.legal-hero__content { grid-template-columns: minmax(0, 1fr); }
+.legal-effective-date {
+  margin: 17px 0 0 !important;
+  color: #7a8796 !important;
+  font-size: 11px !important;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.legal-document { background: #fff; }
+.legal-content__intro,
+.legal-content__end,
+.legal-meta { display: none !important; }
+.legal-content section { margin-bottom: 34px; padding-bottom: 29px; }
+.legal-content h2 { margin-bottom: 14px; }
+.legal-content p { max-width: 100%; font-size: 14px; line-height: 1.9; }
+.legal-content .legal-sidebar__help { background: transparent; }
+.legal-toc__mobile {
+  border: 0;
+  border-block: 1px solid #dce4ed;
+  background: transparent;
+}
+@media (max-width: 620px) {
+  .legal-content p { font-size: 13px; line-height: 1.85; }
+  .legal-toc__mobile { border-inline: 0; }
+}
