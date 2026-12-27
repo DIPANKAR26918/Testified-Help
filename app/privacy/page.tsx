@@ -327,10 +327,13 @@ export default function PrivacyPage() {
           or disclosing account information.
         </p>
         <p>
-          Where the Consumer Protection (E-Commerce) Rules, 2020 apply to the
-          relevant service and complaint, Testified will operate the grievance
-          process in accordance with the applicable acknowledgement and
-          redressal timelines. Nothing in this policy limits a right to contact
+          Where the Consumer Protection (E-Commerce) Rules, 2020 apply,
+          the designated grievance officer must acknowledge a consumer
+          complaint within forty-eight hours and seek to redress it within one
+          month from receipt. The grievance officer's name, designation, and
+          contact details, together with the legal operator's required business
+          contact information, must be kept clearly available through official
+          Testified channels. Nothing in this policy limits a right to contact
           a competent regulator or use a remedy available under applicable
           law.
         </p>
