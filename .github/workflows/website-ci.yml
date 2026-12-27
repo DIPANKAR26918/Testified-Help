@@ -21,5 +21,7 @@ jobs:
           node-version-file: .nvmrc
       - name: Prepare static site
         run: node scripts/build.mjs
+        env:
+          SITE_URL: https://testified.example
       - name: Test static website
         run: node --test tests/static-site.test.mjs
