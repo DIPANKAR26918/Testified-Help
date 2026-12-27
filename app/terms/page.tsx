@@ -224,7 +224,7 @@ export default function TermsPage() {
           through the in-app cancellation control only before a collection
           agent has been assigned to that booking. When an eligible
           pre-assignment cancellation is accepted by the app, the app
-          automatically initiates a refund of the amount paid for the
+          automatically initiates a full refund of the amount paid for the
           cancelled booking to the original payment source, subject to the
           payment having been captured and the transaction being verified.
           The payment provider and receiving bank control the time taken for
