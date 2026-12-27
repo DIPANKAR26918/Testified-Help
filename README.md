@@ -1,52 +1,48 @@
-# Testified
+# Testified website
 
-Public website for the Testified diagnostic booking app. It explains the
-booking journey, service options, support, and policies.
+The public Testified website is built with static HTML, CSS, and browser JavaScript. It does not use Next.js, React, TSX, TypeScript, or a framework runtime.
 
-The site explains:
+## Project structure
 
-- direct test booking and prescription-led booking;
-- home collection and partner-lab visits;
-- verified agent assignment and order tracking;
-- secure payments, cancellations, and refunds;
-- privacy and terms of service.
+- `site/*.html`: standalone pages.
+- `site/assets/css/site.css`: styling and responsive layout.
+- `site/assets/js/site.js`: shared browser behaviour.
+- `site/assets/js/help-search.js`: client-side Help Centre search.
+- `site/assets/js/auth.js`: Supabase browser sign-in, sign-up, and email-confirmation callback.
+- `site/_redirects`: clean paths such as `/privacy` and `/terms`.
+- `scripts/build.mjs`: writes the public Supabase browser configuration from environment variables.
 
-## Local development
+## Local preview
+
+There are no third-party npm dependencies. With Node.js 22 installed, the minimal npm scripts are also available:
 
 ```bash
-npm install
-npm run dev
+npm ci
+npm run build
+npx serve site
 ```
+
+You can also use VS Code Live Server and open `site/index.html`. Netlify's clean routes in `site/_redirects` are not interpreted by Live Server; open the corresponding `.html` file directly when previewing locally.
 
 ## Supabase authentication
 
-This site uses Supabase Auth for any account-specific feature. Copy
-`.env.example` to `.env.local`, then add the project URL and **publishable**
-key from the Supabase project's Connect dialog. Configure this deployed site's
-`/auth/callback` URL as an allowed redirect URL in Supabase Auth.
+Public information pages do not need Supabase. To enable email/password sign-in and account creation, configure these Netlify environment variables:
 
-No service-role or secret key is used in the browser or application runtime.
+- `SUPABASE_URL`: your Supabase project URL.
+- `SUPABASE_PUBLISHABLE_KEY`: your project's publishable key.
 
-## Deploy on Netlify
+Only the public publishable key belongs in the browser. Never place a service-role key or another secret in a static website.
 
-This repository uses Next.js App Router, Server Actions, and route handlers.
-Netlify's Next.js adapter handles the deployment. The checked-in
-`netlify.toml` sets the build command to `npm run build` and the publish
-directory to `.next`; `.nvmrc` pins Node.js 22.13.0.
+Add the deployed callback URL to Supabase Authentication → URL Configuration → Redirect URLs:
 
-In Netlify, add `NEXT_PUBLIC_SUPABASE_URL` and
-`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` under **Project configuration →
-Environment variables**. Give both variables the **Builds** and **Functions**
-scopes. Then add your Netlify production URL followed by `/auth/callback` to
-the Supabase Auth redirect allow list. Add preview URLs too if you expect
-sign-up links to work in Deploy Previews.
-
-The public pages do not require Supabase configuration. Sign-in and
-account-specific features require the two variables above and a configured
-Supabase Auth email provider.
-
-## Validation
-
-```bash
-npm test
 ```
+https://YOUR-SITE-DOMAIN/auth/callback
+```
+
+The static callback page exchanges the email confirmation code in the browser and restores the session using the Supabase JavaScript client. The website also keeps the previous Microsoft Clarity analytics project ID and regenerates Open Graph, Twitter-card, and canonical page metadata at build time.
+
+## Netlify deployment
+
+Connect this GitHub repository to Netlify. Netlify reads `netlify.toml`, runs `node scripts/build.mjs`, and publishes the `site` directory. No Next.js adapter, npm install, React runtime, or server function is required for the public website.
+
+Set `SITE_URL` to the canonical production domain when using a custom domain. Netlify's `URL` value is used automatically otherwise; deploy-preview builds use `DEPLOY_PRIME_URL`. The build generates Open Graph/Twitter metadata, canonical links, `sitemap.xml`, and the sitemap entry in `robots.txt` from that origin. If the Supabase environment variables are not set, the informational website still deploys; the sign-in page explains that account access is not configured.
