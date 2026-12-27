@@ -2763,3 +2763,16 @@ button { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* Static sign-in and article layout refinements */
+.button--secondary {
+  border-color: var(--line-dark);
+  background: var(--white);
+  color: var(--navy);
+}
+.button--secondary:hover,
+.button--secondary:focus-visible {
+  border-color: var(--blue);
+  color: var(--blue);
+}
