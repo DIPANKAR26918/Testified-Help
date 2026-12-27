@@ -50,9 +50,9 @@ test("important page sections and original Help Centre content are retained", as
     "agents-labs.html": ["Can I choose my agent?", "How is a partner lab chosen?", "Home collection vs lab visit", "Safety and privacy controls", "If an agent or lab changes"],
     "help.html": ["How can we help?", "Booking a test", "Prescription booking", "Collection and lab visits", "Payments and refunds"],
     "faq.html": ["Do I need a prescription to book?", "What happens after upload?", "How will I know an agent is assigned?", "How do refunds work?", "How will I know the report is ready?"],
-    "privacy.html": ["Information we collect", "Medical and prescription information", "Data retention", "Children’s information", "Privacy requests and complaints"],
-    "terms.html": ["Eligibility and user accounts", "Prescriptions and test mapping", "Home collection and partner laboratory services", "Cancellations and refunds", "Complaints, governing law, and updates"],
-    "refunds.html": ["Cancelling a booking in the app before agent assignment", "automatically initiates a full refund", "Refund requests for other reasons or after agent assignment", "Consumer rights and applicable law"]
+    "privacy.html": ["Information We Collect", "Medical and Prescription Information", "Data Retention and Deletion", "Children's Privacy", "Privacy Complaints and Grievance Contact"],
+    "terms.html": ["Eligibility and User Requirements", "Prescription-Based Bookings", "Home Sample Collection", "Cancellation and Refunds", "Complaints and Grievance Redressal"],
+    "refunds.html": ["Cancellation Before Collection Agent Assignment", "automatically initiates a full refund", "Cancellation After Collection Agent Assignment", "No Waiver of Consumer Rights"]
   };
   for (const [file, phrases] of Object.entries(expected)) {
     const html = await readSite(file);
