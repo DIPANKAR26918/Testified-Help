@@ -1,30 +1,50 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { createServer } from "node:http";
 import next from "next";
-import { createRequestResponseMocks } from "next/dist/server/lib/mock-request.js";
 
 const app = next({ dev: false, dir: process.cwd() });
 await app.prepare();
 
-test.after(() => app.close());
+const handler = app.getRequestHandler();
+const server = createServer((request, response) => {
+  void handler(request, response);
+});
+
+await new Promise((resolve, reject) => {
+  server.once("error", reject);
+  server.listen(0, "127.0.0.1", resolve);
+});
+
+const address = server.address();
+if (!address || typeof address === "string") {
+  throw new Error("Could not start the rendered-page test server.");
+}
+const baseUrl = `http://127.0.0.1:${address.port}`;
+
+test.after(async () => {
+  await new Promise((resolve, reject) => {
+    server.close((error) => (error ? reject(error) : resolve()));
+  });
+  await app.close();
+});
 
 async function render(path = "/") {
-  const url = new URL(path, "https://testified.example");
-  const { req, res } = createRequestResponseMocks({
-    url: url.pathname + url.search,
+  const response = await fetch(new URL(path, baseUrl), {
     headers: {
-      accept: "text/html",
-      host: "testified.example",
       "x-forwarded-host": "testified.example",
       "x-forwarded-proto": "https",
     },
   });
 
-  await app.getRequestHandler()(req, res);
-  await res.hasStreamed;
-
-  return { html: Buffer.concat(res.buffers).toString("utf8"), response: res };
+  return {
+    html: await response.text(),
+    response: {
+      statusCode: response.status,
+      getHeader: (name) => response.headers.get(name),
+    },
+  };
 }
 
 test("the root route presents Testified as the official product website", async () => {
@@ -45,7 +65,7 @@ test("the root route presents Testified as the official product website", async 
   assert.match(html, /href="\/privacy"/);
   assert.match(html, /href="\/terms"/);
   assert.match(html, /href="\/refunds"/);
-  assert.match(html, /class="brand__wordmark">testified/);
+  assert.match(html, /\/brand\/testified-wordmark\.webp/);
   assert.doesNotMatch(html, /The Testified guide|Browse by need|Popular guidance/);
   assert.match(html, /https:\/\/testified\.example\/og\.png/);
   assert.doesNotMatch(html, /react-loading-skeleton/i);
