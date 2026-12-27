@@ -14,10 +14,11 @@ The public Testified website is built with static HTML, CSS, and browser JavaScr
 
 ## Local preview
 
-There are no npm dependencies. With Node.js 22 installed:
+There are no third-party npm dependencies. With Node.js 22 installed, the minimal npm scripts are also available:
 
 ```bash
-node scripts/build.mjs
+npm ci
+npm run build
 npx serve site
 ```
 
