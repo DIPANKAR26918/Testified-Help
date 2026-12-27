@@ -184,11 +184,14 @@ export default function RefundsPage() {
           particular refund outcome.
         </p>
         <p>
-          Where the Consumer Protection (E-Commerce) Rules, 2020 apply to the
-          relevant complaint, Testified will follow the applicable grievance
-          acknowledgement and redressal requirements. Keep the support
-          response and payment reference so you can follow up on the same
-          request without sending duplicate claims.
+          Where the Consumer Protection (E-Commerce) Rules, 2020 apply,
+          the designated grievance officer must acknowledge a consumer
+          complaint within forty-eight hours and seek to redress it within one
+          month from receipt. Keep the support response and payment reference
+          so you can follow up on the same request without sending duplicate
+          claims. The grievance officer's name, designation, and contact
+          details must be made clearly available through official Testified
+          channels.
         </p>
       </section>
 
