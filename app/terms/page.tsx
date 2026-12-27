@@ -414,8 +414,12 @@ export default function TermsPage() {
           relevant booking or payment reference and a clear description of the
           issue. Do not include an OTP, UPI PIN, card PIN, password, or full
           card details. Where the Consumer Protection (E-Commerce) Rules, 2020
-          apply, consumer complaints will be handled in accordance with the
-          applicable grievance acknowledgement and redressal requirements.
+          apply, the designated grievance officer must acknowledge a consumer
+          complaint within forty-eight hours and seek to redress it within one
+          month from receipt. The grievance officer's name, designation, and
+          contact details, together with the legal operator's required business
+          contact information, must be displayed through official Testified
+          channels.
         </p>
         <p>
           These Terms are governed by the laws of India, subject to applicable
