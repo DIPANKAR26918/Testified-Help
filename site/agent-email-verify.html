@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#142b45">
+  <title>Confirm your email | Testified Agent</title>
+  <link rel="icon" type="image/png" href="/brand/testified-app-icon.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script defer src="/assets/js/supabase-config.js"></script>
+  <style>
+    .agent-email-page{min-height:calc(100vh - 90px);display:grid;place-items:center;padding:48px 20px;background:#f6f8fb}
+    .agent-email-card{width:min(100%,520px);padding:34px;background:#fff;border:1px solid #e4eaf1;border-radius:22px;box-shadow:0 18px 55px rgba(20,43,69,.08)}
+    .agent-email-mark{font-size:12px;font-weight:800;letter-spacing:1.4px;color:#235b91}
+    .agent-email-card h1{margin:22px 0 12px;color:#142b45;font-size:28px;line-height:1.16}
+    .agent-email-card p{color:#56677c;font-size:15px;line-height:1.65}
+    .agent-email-card button{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#1f5b91;color:#fff;font:700 15px inherit;cursor:pointer}
+    .agent-email-card button:disabled{opacity:.58;cursor:wait}
+    .agent-email-note{margin-top:22px;padding:14px;border-radius:13px;background:#edf4fb;color:#214d78;font-size:13px;line-height:1.55}
+    #agent-email-status{margin-top:14px;min-height:22px}
+    @media(max-width:560px){.agent-email-card{padding:26px 22px;border-radius:18px}.agent-email-card h1{font-size:24px}}
+  </style>
+</head>
+<body>
+  <div class="site-root">
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="/" aria-label="Testified home">
+          <img class="brand__logo" src="/brand/testified-wordmark.webp" width="424" height="103" alt="Testified">
+        </a>
+        <a class="header-action" href="/help">Help &amp; support</a>
+      </div>
+    </header>
+    <main class="agent-email-page">
+      <section class="agent-email-card" aria-labelledby="agent-email-title">
+        <div class="agent-email-mark">TESTIFIED / AGENT</div>
+        <h1 id="agent-email-title">Confirm your email address</h1>
+        <p>Press the button below to confirm that you can access the email address supplied for your Testified Agent application.</p>
+        <button id="agent-email-confirm" type="button">Confirm email address</button>
+        <p id="agent-email-status" role="status" aria-live="polite"></p>
+        <div class="agent-email-note">After confirmation, return to the Testified Agent app, open Profile and refresh your verification status. This confirms email ownership only; it does not approve your professional profile or unlock patient work.</div>
+      </section>
+    </main>
+  </div>
+  <script>
+    (() => {
+      const button = document.getElementById("agent-email-confirm");
+      const status = document.getElementById("agent-email-status");
+      const title = document.getElementById("agent-email-title");
+      const token = new URLSearchParams(window.location.search).get("token") || "";
+      const config = window.TESTIFIED_SUPABASE_CONFIG || {};
+
+      // Remove the raw token from the visible URL and browser history immediately.
+      window.history.replaceState(null, "", window.location.pathname);
+
+      const showError = (message) => {
+        status.textContent = message;
+        status.style.color = "#963d34";
+      };
+
+      if (!/^[0-9a-f]{64}$/i.test(token)) {
+        button.disabled = true;
+        showError("This verification link is invalid. Return to the Testified Agent app and request a new email.");
+        return;
+      }
+
+      button.addEventListener("click", async () => {
+        if (button.disabled) return;
+        if (!config.url || !config.publishableKey) {
+          showError("Email verification is temporarily unavailable. Please contact Testified support.");
+          return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Confirming…";
+        status.textContent = "Confirming your email address…";
+        status.style.color = "";
+
+        try {
+          const response = await fetch(
+            config.url.replace(/\/+$/, "") + "/functions/v1/agent-email",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "apikey": config.publishableKey,
+              },
+              body: JSON.stringify({
+                action: "verify_email_link",
+                token,
+              }),
+              cache: "no-store",
+            },
+          );
+          const payload = await response.json().catch(() => ({}));
+
+          if (!response.ok || payload.verified !== true) {
+            const message = payload.error === "expired_verification_link" ||
+                payload.error === "invalid_or_expired_verification_link" ||
+                payload.error === "verification_link_already_used"
+              ? "This verification link has expired or has already been used. Return to the Testified Agent app and request a new one."
+              : "We could not confirm your email address. Please try again or contact Testified support.";
+            showError(message);
+            button.disabled = payload.error !== "email_confirmation_failed";
+            button.textContent = "Confirm email address";
+            return;
+          }
+
+          title.textContent = "Your email has been verified";
+          status.textContent = "Email verification successful. You can now return to the Testified Agent app and restart your verification from Profile, provided an attempt remains.";
+          status.style.color = "#17613d";
+          button.remove();
+        } catch (_) {
+          showError("A network error interrupted email verification. Please check your connection and try again.");
+          button.disabled = false;
+          button.textContent = "Try again";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
