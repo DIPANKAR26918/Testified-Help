@@ -147,7 +147,7 @@ test("agent email verification page confirms links through the publishable-key e
   assert.match(html, /agent-email-verify/);
   assert.match(html, /TESTIFIED_SUPABASE_CONFIG/);
   assert.match(html, /verify_email_link/);
-  assert.match(html, /apikey: config\\.publishableKey/);
+  assert.match(html, /apikey: config\.publishableKey/);
   assert.match(html, /history\.replaceState/);
   assert.match(html, /does not approve your professional profile/);
 });
