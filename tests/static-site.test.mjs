@@ -8,13 +8,13 @@ const site = join(root, "site");
 const htmlPages = [
   "index.html", "about.html", "how-it-works.html", "booking.html",
   "agents-labs.html", "help.html", "faq.html", "privacy.html",
-  "terms.html", "refunds.html", "sign-in.html", "auth-callback.html"
+  "terms.html", "refunds.html", "sign-in.html", "auth-callback.html", "agent-email-verify.html"
 ];
 const routeFiles = {
   "/": "index.html", "/about": "about.html", "/how-it-works": "how-it-works.html",
   "/booking": "booking.html", "/agents-labs": "agents-labs.html", "/help": "help.html",
   "/faq": "faq.html", "/privacy": "privacy.html", "/terms": "terms.html",
-  "/refunds": "refunds.html", "/sign-in": "sign-in.html", "/auth/callback": "auth-callback.html"
+  "/refunds": "refunds.html", "/sign-in": "sign-in.html", "/auth/callback": "auth-callback.html", "/agent-email-verify": "agent-email-verify.html"
 };
 const readSite = (path) => readFile(join(site, path), "utf8");
 
@@ -138,6 +138,18 @@ test("static pages retain analytics, social metadata, and page SEO", async () =>
   assert.match(sitemap, /https:\/\/testified\.example\/privacy/);
   const robots = await readSite("robots.txt");
   assert.match(robots, /Sitemap: https:\/\/testified\.example\/sitemap\.xml/);
+});
+
+test("agent email verification page confirms links through the publishable-key endpoint", async () => {
+  const html = await readSite("agent-email-verify.html");
+  assert.match(html, /name="robots" content="noindex,nofollow"/);
+  assert.match(html, /Confirm email address/);
+  assert.match(html, /agent-email-verify/);
+  assert.match(html, /TESTIFIED_SUPABASE_CONFIG/);
+  assert.match(html, /verify_email_link/);
+  assert.match(html, /apikey: config\.publishableKey/);
+  assert.match(html, /history\.replaceState/);
+  assert.match(html, /does not approve your professional profile/);
 });
 
 test("Supabase account features still use browser JavaScript", async () => {

@@ -9,6 +9,7 @@
 /refunds /refunds.html 200
 /sign-in /sign-in.html 200
 /auth/callback /auth-callback.html 200
+/agent-email-verify /agent-email-verify.html 200
 /about/ /about.html 200
 /how-it-works/ /how-it-works.html 200
 /booking/ /booking.html 200
