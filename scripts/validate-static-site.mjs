@@ -5,7 +5,7 @@ import { join } from "node:path";
 const root = process.cwd();
 const pages = [
   "index.html","about.html","how-it-works.html","booking.html","agents-labs.html",
-  "help.html","faq.html","privacy.html","terms.html","refunds.html","sign-in.html","auth-callback.html"
+  "help.html","faq.html","privacy.html","terms.html","refunds.html","sign-in.html","auth-callback.html","agent-email-verify.html"
 ];
 
 for (const page of pages) await access(join(root,"site",page));
