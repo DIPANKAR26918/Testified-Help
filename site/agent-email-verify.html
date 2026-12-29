@@ -16,7 +16,7 @@
     .agent-email-mark{font-size:12px;font-weight:800;letter-spacing:1.4px;color:#235b91}
     .agent-email-card h1{margin:22px 0 12px;color:#142b45;font-size:28px;line-height:1.16}
     .agent-email-card p{color:#56677c;font-size:15px;line-height:1.65}
-    .agent-email-card button{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#1f5b91;color:#fff;font:700 15px inherit;cursor:pointer}
+    .agent-email-card button{display:inline-flex;align-items:center;justify-content:center;margin-top:10px;min-height:48px;padding:0 20px;border:0;border-radius:12px;background:#1f5b91;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
     .agent-email-card button:disabled{opacity:.58;cursor:wait}
     .agent-email-note{margin-top:22px;padding:14px;border-radius:13px;background:#edf4fb;color:#214d78;font-size:13px;line-height:1.55}
     #agent-email-status{margin-top:14px;min-height:22px}
@@ -45,7 +45,7 @@
     </main>
   </div>
   <script>
-    (() => {
+    window.addEventListener("DOMContentLoaded", () => {
       const button = document.getElementById("agent-email-confirm");
       const status = document.getElementById("agent-email-status");
       const title = document.getElementById("agent-email-title");
@@ -118,7 +118,7 @@
           button.textContent = "Try again";
         }
       });
-    })();
+    });
   </script>
 </body>
 </html>
